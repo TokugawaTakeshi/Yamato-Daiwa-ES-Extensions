@@ -4,95 +4,91 @@ The facade for the convenient usage of [AJAX](https://developer.mozilla.org/en-U
   type-safety and less code.
 
 + Integrated with [RawObjectDataProcessor](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/RawObjectDataProcessor/RawObjectDataProcessor.english.html)
-    for validation and, if required, processing of the response data.
-+ Needs some implementation, but there is [FetchAPI_Service](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/AJAX/FetchAPI_Service/FetchAPI_Service.english.html),
+    for validation and, if required, the processing of the response data.
++ Needs some implementation (e. g. based on **axios** or [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest)), 
+    but there is [FetchAPI_Service](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/AJAX/FetchAPI_Service/FetchAPI_Service.english.html),
     the pre-made one.
 
 
 ## Static Fields
 ### Public
+#### implementation
 
 <dl>
 
-  <dt><code>implementation</code></dt>
-  <dd>
-    <dl>
-      <dt>Type</dt>
-      <dd><code>AJAX_Service | null</code></dd>
-      <dt>Initial Value</dt>
-      <dd><code>null</code></dd>
-      <dt>Description</dt>
-      <dd>
-        Intended to be assigned with some inheritor of <code>AJAX_Service</code>, for example,
-          <a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/AJAX/FetchAPI_Service/FetchAPI_Service.english.html">FetchAPI_Service</a>.
-        It must be done before any other usage of <code>AJAX_Service</code>.  
-      </dd>
-    </dl>
-    
-  </dd>
+  <dt>Type</dt>
+  <dd><code>AJAX_Service | null</code></dd>
+
+  <dt>Initial Value</dt>
+  <dd><code>null</code></dd>
 
 </dl>
+
+Intended to be assigned with some inheritor of <code>AJAX_Service</code>, for instance,
+  [FetchAPI_Service](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/AJAX/FetchAPI_Service/FetchAPI_Service.english.html).
+
++ It must be done before any other usage of <code>AJAX_Service</code>.  
++ Besides the direct assignment, the initialization via [`setup` method](#setup) is available.
 
 
 ### Protected
+#### API_SERVER_URI_CONSTANT_PART__WITHOUT_TRAILING_SLASH
 
 <dl>
 
-  <dt><code>API_SERVER_URI_CONSTANT_PART__WITHOUT_TRAILING_SLASH</code></dt>
-  <dd>
-    <dl>
-      <dt>Type</dt>
-      <dd><code>string | null</code></dd>
-      <dt>Initial Value</dt>
-      <dd><code>null</code></dd>
-      <dt>Valid Value Example</dt>
-      <dd><code>https://example.com/api</code></dd>
-      <dt>Description</dt>
-      <dd>
-        Intended to be specified with the origin and, optioonally, partial path (like <code>/api</code>) via 
-          <code>API_SERVER_URI_CONSTANT_PART</code>, the public static setter.
-        <ul>
-          <li>If not specified, the call some API, the full request URI must be specified each time.</li>
-          <li>
-            As it following from the property name, the trailing shash is not required, but even it presents,
-              it will be correctly processed.
-          </li>
-        </ul>
-      </dd>
-    </dl>
-  </dd>
+  <dt>Type</dt>
+  <dd><code>string | null</code></dd>
 
-  <dt><code>URI_QueryParametersSerializer</code></dt>
-  <dd>
-    <dl>
-      <dt>Type</dt>
-      <dd><code>(URI_QueryParameters: ReadonlyParsedJSON) => string</code></dd>
-      <dt>Initial Value</dt>
-      <dd><code>serializeURI_QueryParameters</code></dd>
-      <dt>Description</dt>
-      <dd>
-        The function accepting the JSON-compatible object and returting the query string without leanding question mark.
-        Currently, the default implementation does not support the serialization of nested object/arrays, but the
-          <a href="https://www.npmjs.com/package/qs">qs</a> is the good option.
-      </dd>
-    </dl>
-  </dd>
+  <dt>Initial Value</dt>
+  <dd><code>null</code></dd>
+
+  <dt>Valid Value Example</dt>
+  <dd><code>https://example.com/api</code></dd>
 
 </dl>
+
+
+Intended to be specified with the origin and, optionally, partial path (like `/api`) via
+  [`API_SERVER_URI_CONSTANT_PART`](#api_server_uri_constant_part), the public static setter,
+
++ If not specified via [`API_SERVER_URI_CONSTANT_PART` setter](#api_server_uri_constant_part) or 
+    [`setup` method](#setup), when call some API, the full request URI must be specified each time.
++ As it following from the property name, the trailing slash is not required, but even it presents,
+    it will be correctly processed.
+
+#### URI_QueryParametersSerializer
+
+<dl>
+
+  <dt>Type</dt>
+  <dd><code>(URI_QueryParameters: ReadonlyParsedJSON) => string</code></dd>
+
+  <dt>Initial Value</dt>
+  <dd><code>serializeURI_QueryParameters</code></dd>
+
+</dl>
+
+The function accepting the JSON-compatible object and returning the query string without leading question mark.
+
+[//]: # (// TODO Link to YDB The following text assumes that you are know about serialization and deserialization )
+[//]: # (// TODO Improve the text ) 
+
++ Until **1.9**, the default implementation of this field was not support the serialization of nested object/arrays. 
++ From **10.0.0**, **@yamato-daiwa/es-extensions** has introduced the 
+  [`URI_QueryParametersConverter` class](URI_QueryParametersConverter.md), which `serialize` method is now the new 
+  implementation of `URI_QueryParametersSerializer` field. 
++ The [qs](https://www.npmjs.com/package/qs) is good third-party alternative. 
+  
+
+Currently, the default implementation does not support the serialization of nested object/arrays, but the
+  <a href="https://www.npmjs.com/package/qs">qs</a> is the good option.
 
 
 ## Public Static Setters
+### API_SERVER_URI_CONSTANT_PART
 
-<dl>
-
-  <dt><code>API_SERVER_URI_CONSTANT_PART</code></dt>
-  <dd>
-    Intended to be specified with the origin and, optioonally, partial path (like <code>/api</code>) 
-      <code>API_SERVER_URI_CONSTANT_PART</code>.
-    The trailing slash is optional.
-  </dd>
-
-</dl>
+Intended to be specified with the origin and, optionally, partial path (like `/api`).
+The trailing slash is optional.
 
 
 ## Public Static Methods
@@ -100,55 +96,35 @@ The facade for the convenient usage of [AJAX](https://developer.mozilla.org/en-U
 
 ```
 (
-  properties: {
-    implementation?: AJAX_Service;
-    API_ServerURI_ConstantPart?: string;
-    URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
-  }
+  properties: 
+      {
+        implementation?: AJAX_Service;
+        API_ServerURI_ConstantPart?: string;
+        URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
+      }
 ) => void
 ```
 
-Allows to initialize the facade at once.
-It is recommended to call this method in the entry point before any other usage.
+Allows to initialize the facade at once without accessing to `implementation` static field and
+  `API_SERVER_URI_CONSTANT_PART` static setter.
+It is recommended to call this method in the entry point of your application before any other usage.
 
-<dl>
+```ts
+import QS from "qh";
+import { 
+  AJAX_Service, 
+  FetchAPI_Service, 
+  type ReadonlyParsedJSON 
+} from "@yamato-daiwa/es-extensions"; 
 
-  <dt>Parameters</dt>
-  <dd>
-    <ol>
-      <li>
-        <dl>
-          <dt>Generic Name</dt>
-          <dd>Properties</dd>
-          <dt>Type</dt>
-          <dd><code>object</code></dd>
-          <dt>Schema</dt>
-          <dd>
-            <pre><code>
-{
-  implementation?: AJAX_Service;
-  API_ServerURI_ConstantPart?: string;
-  URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
-}
-            </code></pre>
-          </dd>
-        </dl>
-      </li>
-    </ol>
-  </dd>
-
-  <dt>Is required</dt>
-  <dd>No</dd>
-
-  <dt>Schema<dt>
-  <dd><pre><code>
-{
-  presetFileRelativePath?: string;
-  enable?: boolean;
-}
-  </code></pre></dd>
-
-</dl>
+AJAX_Service.setup({
+  implementation: new FetchAPI_Service(),
+  API_ServerURI_ConstantPart: "https://localhost:433/api",
+  URI_QueryParametersSerializer: 
+      (URI_QueryParameters: ReadonlyParsedJSON): string => 
+          QS.stringify(URI_QueryParameters, { /* Options */ })
+});
+```
 
 
 ### Facade Methods

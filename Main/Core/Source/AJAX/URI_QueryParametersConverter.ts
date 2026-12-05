@@ -3,6 +3,7 @@ import splitString from "../Strings/splitString";
 import isUndefined from "../TypeGuards/EmptyTypes/isUndefined";
 import type { DeepPartial } from "../Types/PartialObjects/DeepPartial";
 import type { ParsedJSON, ReadonlyParsedJSON } from "../Types/ParsedJSON";
+import isBoolean from "../TypeGuards/isBoolean";
 
 
 export abstract class URI_QueryParametersConverter {
@@ -13,9 +14,9 @@ export abstract class URI_QueryParametersConverter {
           mustTryParseNumberForEachValue: true
         },
         booleans: {
-          mustConsiderOmittedValueAsBooleanTrueValue: true,
-          mustConsiderStringifiedTrueAsBooleanTrue: true,
-          mustConsiderStringifiedFalseAsBooleanFalse: true
+          mustConsiderOmittedValueAsBooleanTrueValue: false,
+          mustConsiderStringifiedTrueAsBooleanTrue: false,
+          mustConsiderStringifiedFalseAsBooleanFalse: false
         }
       };
 
@@ -45,6 +46,11 @@ export abstract class URI_QueryParametersConverter {
 
         stringifiedKeysAndValueParis.push(`${ key }=${ value }`);
 
+      }
+
+
+      if (isBoolean(value)) {
+        stringifiedKeysAndValueParis.push(`${ key }=${ value }`);
       }
 
     }

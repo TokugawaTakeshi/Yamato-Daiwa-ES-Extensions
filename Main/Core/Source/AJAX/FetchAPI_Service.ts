@@ -1,12 +1,15 @@
 import AJAX_Service from "./AJAX_Service";
 import Logger from "../Logging/Logger";
+
 import DataRetrievingFailedError from "../Errors/DataRetrievingFailed/DataRetrievingFailedError";
 import DataSubmittingFailedError from "../Errors/DataSubmittingFailed/DataSubmittingFailedError";
 import UnsupportedScenarioError from "../Errors/UnsupportedScenario/UnsupportedScenarioError";
-import type { PossiblyReadonlyParsedJSON } from "../Types/ParsedJSON";
-import isPossiblyReadonlyParsedJSON from "../TypeGuards/ParsedJSON/isPossiblyReadonlyParsedJSON";
 import HTTP_ResponseBodyParsingFailureError from
     "../Errors/HTTP/ResponseBodyParsingFailure/HTTP_ResponseBodyParsingFailureError";
+
+import type { PossiblyReadonlyParsedJSON } from "../Types/ParsedJSON";
+import isPossiblyReadonlyParsedJSON from "../TypeGuards/ParsedJSON/isPossiblyReadonlyParsedJSON";
+
 import isNotUndefined from "../TypeGuards/EmptyTypes/isNotUndefined";
 
 
@@ -28,21 +31,24 @@ export class FetchAPI_Service extends AJAX_Service {
 
     try {
 
-      response = await fetch(
-        URI,
-        {
-          method: HTTP_Method,
-          headers: { ...HTTP_Headers },
-          ...mustIncludeCookiesAndAuthenticationHeadersToRequest ? { credentials: "include" } : null
-        }
-      );
+      response =
+
+          await fetch(
+            URI,
+            {
+              method: HTTP_Method,
+              headers: { ...HTTP_Headers },
+              ...mustIncludeCookiesAndAuthenticationHeadersToRequest ? { credentials: "include" } : null
+            }
+          );
 
     } catch (error: unknown) {
 
       Logger.throwErrorWithFormattedMessage({
-        errorInstance: new DataRetrievingFailedError({
-          customMessage: "The error has occurred before response has been retrieved."
-        }),
+        errorInstance:
+            new DataRetrievingFailedError({
+              customMessage: "The error has occurred before response has been retrieved."
+            }),
         title: DataRetrievingFailedError.localization.defaultTitle,
         occurrenceLocation: "FetchAPI_Service.retrieveResponseWithRawData(compoundParameter)",
         innerError: error
@@ -100,25 +106,28 @@ export class FetchAPI_Service extends AJAX_Service {
 
     try {
 
-      response = await fetch(
-        URI,
-        {
-          method: HTTP_Method,
-          headers: {
-            "Content-Type": "application/json; charset=UTF-8",
-            ...HTTP_Headers
-          },
-          body: JSON.stringify(requestData),
-          ...mustIncludeCookiesAndAuthenticationHeadersToRequest ? { credentials: "include" } : null
-        }
-      );
+      response =
+
+          await fetch(
+            URI,
+            {
+              method: HTTP_Method,
+              headers: {
+                "Content-Type": "application/json; charset=UTF-8",
+                ...HTTP_Headers
+              },
+              body: JSON.stringify(requestData),
+              ...mustIncludeCookiesAndAuthenticationHeadersToRequest ? { credentials: "include" } : null
+            }
+          );
 
     } catch (error: unknown) {
 
       Logger.throwErrorWithFormattedMessage({
-        errorInstance: new DataSubmittingFailedError({
-          customMessage: "The error has occurred before server response has been retrieved."
-        }),
+        errorInstance:
+            new DataSubmittingFailedError({
+              customMessage: "The error has occurred before server response has been retrieved."
+            }),
         title: DataSubmittingFailedError.localization.defaultTitle,
         occurrenceLocation: "FetchAPI_Service.submitAndGetRawResponseDataIfAvailable(compoundParameter)",
         innerError: error
@@ -173,25 +182,26 @@ export class FetchAPI_Service extends AJAX_Service {
 
     try {
 
-      response = await fetch(
-        URI,
-        {
-          method: HTTP_Method,
-          headers: {
-            ...isNotUndefined(requestData) ? { "Content-Type": "application/json; charset=UTF-8" } : null,
-            ...HTTP_Headers
-          },
-          ...isNotUndefined(requestData) ? { body: JSON.stringify(requestData) } : null,
-          ...mustIncludeCookiesAndAuthenticationHeadersToRequest ? { credentials: "include" } : null
-        }
-      );
+      response =
+
+          await fetch(
+            URI,
+            {
+              method: HTTP_Method,
+              headers: {
+                ...isNotUndefined(requestData) ? { "Content-Type": "application/json; charset=UTF-8" } : null,
+                ...HTTP_Headers
+              },
+              ...isNotUndefined(requestData) ? { body: JSON.stringify(requestData) } : null,
+              ...mustIncludeCookiesAndAuthenticationHeadersToRequest ? { credentials: "include" } : null
+            }
+          );
 
     } catch (error: unknown) {
 
       Logger.throwErrorWithFormattedMessage({
-        errorInstance: new DataRetrievingFailedError({
-          customMessage: "The error has occurred before response has been retrieved."
-        }),
+        errorInstance:
+            new DataRetrievingFailedError({ customMessage: "The error has occurred before response has been retrieved." }),
         title: DataRetrievingFailedError.localization.defaultTitle,
         occurrenceLocation: "FetchAPI_Service.retrieveResponseWithTextData(compoundParameter)",
         innerError: error
@@ -208,9 +218,7 @@ export class FetchAPI_Service extends AJAX_Service {
         decodedText = await response.text();
       } catch (error: unknown) {
         Logger.throwErrorWithFormattedMessage({
-          errorInstance: new HTTP_ResponseBodyParsingFailureError(
-            "The HTTP response body could not be represented as text."
-          ),
+          errorInstance: new HTTP_ResponseBodyParsingFailureError("The HTTP response body could not be represented as text."),
           title: HTTP_ResponseBodyParsingFailureError.localization.defaultTitle,
           occurrenceLocation: "FetchAPI_Service.retrieveResponseWithTextData(compoundParameter)",
           innerError: error
@@ -261,10 +269,7 @@ export class FetchAPI_Service extends AJAX_Service {
 
     } catch (error: unknown) {
       Logger.throwErrorWithFormattedMessage({
-        errorInstance:
-            new HTTP_ResponseBodyParsingFailureError(
-              "The HTTP response body could not be represented as JSON."
-            ),
+        errorInstance: new HTTP_ResponseBodyParsingFailureError("The HTTP response body could not be represented as JSON."),
         title: HTTP_ResponseBodyParsingFailureError.localization.defaultTitle,
         occurrenceLocation: "FetchAPI_Service.extractRawObjectDataFromResponse(response)",
         innerError: error
@@ -274,9 +279,10 @@ export class FetchAPI_Service extends AJAX_Service {
 
     if (!isPossiblyReadonlyParsedJSON(responseRawData)) {
       Logger.throwErrorWithFormattedMessage({
-        errorInstance: new UnsupportedScenarioError(
-          `The data has type "${ typeof responseRawData }" while currently non-object data in not supported.`
-        ),
+        errorInstance:
+            new UnsupportedScenarioError(
+              `The data has type "${ typeof responseRawData }" while currently non-object data in not supported.`
+            ),
         title: UnsupportedScenarioError.localization.defaultTitle,
         occurrenceLocation: "FetchAPI_Service.extractRawObjectDataFromResponse(response)"
       });
@@ -304,10 +310,11 @@ export class FetchAPI_Service extends AJAX_Service {
 
       } catch (error: unknown) {
         Logger.throwErrorWithFormattedMessage({
-          errorInstance: new HTTP_ResponseBodyParsingFailureError(
-            "The HTTP response body could not be represented as JSON while \"content-type\" HTTP header is includes " +
-              "\"application/json\"."
-          ),
+          errorInstance:
+              new HTTP_ResponseBodyParsingFailureError(
+                "The HTTP response body could not be represented as JSON while \"content-type\" HTTP header is " +
+                  "includes \"application/json\"."
+              ),
           title: HTTP_ResponseBodyParsingFailureError.localization.defaultTitle,
           occurrenceLocation: "FetchAPI_Service.extractErrorPayloadFromResponse(response)",
           innerError: error
@@ -317,9 +324,10 @@ export class FetchAPI_Service extends AJAX_Service {
 
       if (!isPossiblyReadonlyParsedJSON(objectTypeData)) {
         Logger.throwErrorWithFormattedMessage({
-          errorInstance: new UnsupportedScenarioError(
-            `The data has type "${ typeof objectTypeData }" while currently non-object data in not supported.`
-          ),
+          errorInstance:
+              new UnsupportedScenarioError(
+                `The data has type "${ typeof objectTypeData }" while currently non-object data in not supported.`
+              ),
           title: UnsupportedScenarioError.localization.defaultTitle,
           occurrenceLocation: "FetchAPI_Service.extractRawObjectDataFromResponse(response)"
         });
@@ -341,10 +349,11 @@ export class FetchAPI_Service extends AJAX_Service {
 
       } catch (error: unknown) {
         Logger.throwErrorWithFormattedMessage({
-          errorInstance: new HTTP_ResponseBodyParsingFailureError(
-            "The HTTP response body could not be represented as text while \"content-type\" HTTP header is includes " +
-              "\"text\"."
-          ),
+          errorInstance:
+              new HTTP_ResponseBodyParsingFailureError(
+                "The HTTP response body could not be represented as text while \"content-type\" HTTP header is includes " +
+                  "\"text\"."
+              ),
           title: HTTP_ResponseBodyParsingFailureError.localization.defaultTitle,
           occurrenceLocation: "FetchAPI_Service.extractRawObjectDataFromResponse(compoundParameter)",
           innerError: error

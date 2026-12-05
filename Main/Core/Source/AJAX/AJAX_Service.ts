@@ -33,41 +33,49 @@ export abstract class AJAX_Service {
   protected static URI_QueryParametersSerializer: URI_QueryParametersSerializer = URI_QueryParametersConverter.serialize;
 
 
-  /* ━━━ Setter ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* ━━━ Static Setter ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   public static set API_SERVER_URI_CONSTANT_PART(value: string) {
-    AJAX_Service.API_SERVER_URI_CONSTANT_PART__WITHOUT_TRAILING_SLASH = removeSpecificCharacterFromCertainPosition({
-      targetString: value,
-      targetCharacter: "/",
-      fromLastPosition: true
-    });
+    AJAX_Service.API_SERVER_URI_CONSTANT_PART__WITHOUT_TRAILING_SLASH =
+        removeSpecificCharacterFromCertainPosition({
+          targetString: value,
+          targetCharacter: "/",
+          fromLastPosition: true
+        });
   }
 
 
   /* ━━━ Public Static Methods ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   public static setup(
-    properties: Readonly<{
-      implementation?: AJAX_Service;
-      API_ServerURI_ConstantPart?: string;
-      URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
-    }>
+    {
+      implementation,
+      API_ServerURI_ConstantPart,
+      URI_QueryParametersSerializer
+    }:
+        Readonly<{
+          implementation?: AJAX_Service;
+          API_ServerURI_ConstantPart?: string;
+          URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
+        }>
   ): void {
 
-    if (isNotUndefined(properties.implementation)) {
-      AJAX_Service.implementation = properties.implementation;
+    if (isNotUndefined(implementation)) {
+      AJAX_Service.implementation = implementation;
     }
 
-    if (isNotUndefined(properties.API_ServerURI_ConstantPart)) {
-      AJAX_Service.API_SERVER_URI_CONSTANT_PART = properties.API_ServerURI_ConstantPart;
+    if (isNotUndefined(API_ServerURI_ConstantPart)) {
+      AJAX_Service.API_SERVER_URI_CONSTANT_PART = API_ServerURI_ConstantPart;
     }
 
-    if (isNotUndefined(properties.URI_QueryParametersSerializer)) {
-      AJAX_Service.URI_QueryParametersSerializer = properties.URI_QueryParametersSerializer;
+    if (isNotUndefined(URI_QueryParametersSerializer)) {
+      AJAX_Service.URI_QueryParametersSerializer = URI_QueryParametersSerializer;
     }
 
   }
 
 
   /* ━━━ Facade Methods ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* ┅┅┅ JSON Data ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+  /* ╍╍╍ Retrieving ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
   public static async retrieveData<RawValidResponseData extends PossiblyReadonlyParsedJSON>(
     compoundParameter: AJAX_Service.ObjectDataRetrieving.CompoundParameter
   ): Promise<AJAX_Service.ObjectDataResponse<RawValidResponseData>> {
@@ -75,6 +83,7 @@ export abstract class AJAX_Service {
   }
 
 
+  /* ╍╍╍ Submitting ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
   public static async submitData<RawValidResponseData extends PossiblyReadonlyParsedJSON>(
     compoundParameter: AJAX_Service.ObjectDataSubmitting.WithExpectedResponseData.CompoundParameter
   ): Promise<AJAX_Service.ObjectDataResponse<RawValidResponseData>>;
@@ -90,6 +99,7 @@ export abstract class AJAX_Service {
   }
 
 
+  /* ┅┅┅ Text Data ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   public static async retrieveText(
     compoundParameter: AJAX_Service.TextDataRetrieving.CompoundParameter
   ): Promise<AJAX_Service.TextDataResponse> {
@@ -125,20 +135,20 @@ export abstract class AJAX_Service {
 
     try {
 
-      rawObjectDataResponse = await this.retrieveResponseWithRawObjectData({
-        URI: this.normalizeURI(compoundParameter),
-        HTTP_Method: compoundParameter.HTTP_Method ?? HTTP_Methods.get,
-        HTTP_Headers: compoundParameter.HTTP_Headers ?? {},
-        mustIncludeCookiesAndAuthenticationHeadersToRequest:
-            compoundParameter.mustIncludeCookiesAndAuthenticationHeadersToRequest === true
-      });
+      rawObjectDataResponse =
+
+          await this.retrieveResponseWithRawObjectData({
+            URI: this.normalizeURI(compoundParameter),
+            HTTP_Method: compoundParameter.HTTP_Method ?? HTTP_Methods.get,
+            HTTP_Headers: compoundParameter.HTTP_Headers ?? {},
+            mustIncludeCookiesAndAuthenticationHeadersToRequest:
+                compoundParameter.mustIncludeCookiesAndAuthenticationHeadersToRequest === true
+          });
 
     } catch (error: unknown) {
 
       Logger.throwErrorWithFormattedMessage({
-        errorInstance: new DataRetrievingFailedError({
-          customMessage: "The retrieving data by AJAX has failed."
-        }),
+        errorInstance: new DataRetrievingFailedError({ customMessage: "The retrieving data by AJAX has failed." }),
         title: DataRetrievingFailedError.localization.defaultTitle,
         occurrenceLocation: "AJAX_Service.retrieveData(compoundParameter)",
         innerError: error
@@ -175,22 +185,22 @@ export abstract class AJAX_Service {
 
     try {
 
-      rawObjectDataResponse = await this.submitAndGetRawResponseDataIfAvailable({
-        URI: this.normalizeURI(compoundParameter),
-        HTTP_Method: compoundParameter.HTTP_Method ?? HTTP_Methods.get,
-        HTTP_Headers: compoundParameter.HTTP_Headers ?? {},
-        requestData: compoundParameter.requestData,
-        mustExpectResponseData: isNotUndefined(compoundParameter.validResponseDataSpecification),
-        mustIncludeCookiesAndAuthenticationHeadersToRequest:
-            compoundParameter.mustIncludeCookiesAndAuthenticationHeadersToRequest === true
-      });
+      rawObjectDataResponse =
+
+          await this.submitAndGetRawResponseDataIfAvailable({
+            URI: this.normalizeURI(compoundParameter),
+            HTTP_Method: compoundParameter.HTTP_Method ?? HTTP_Methods.get,
+            HTTP_Headers: compoundParameter.HTTP_Headers ?? {},
+            requestData: compoundParameter.requestData,
+            mustExpectResponseData: isNotUndefined(compoundParameter.validResponseDataSpecification),
+            mustIncludeCookiesAndAuthenticationHeadersToRequest:
+                compoundParameter.mustIncludeCookiesAndAuthenticationHeadersToRequest === true
+          });
 
     } catch (error: unknown) {
 
       Logger.throwErrorWithFormattedMessage({
-        errorInstance: new DataSubmittingFailedError({
-          customMessage: "The submitting of the data by AJAX has failed."
-        }),
+        errorInstance: new DataSubmittingFailedError({ customMessage: "The submitting of the data by AJAX has failed." }),
         title: DataSubmittingFailedError.localization.defaultTitle,
         occurrenceLocation: "AJAX_Service.submitData(compoundParameter)",
         innerError: error
@@ -200,7 +210,9 @@ export abstract class AJAX_Service {
 
 
     if (isUndefined(compoundParameter.validResponseDataSpecification)) {
+
       return {
+
         ...rawObjectDataResponse.isSuccessful ?
             {
               isSuccessful: true,
@@ -215,9 +227,13 @@ export abstract class AJAX_Service {
                   { errorObjectPayload: rawObjectDataResponse.errorObjectPayload } :
                   { errorTextPayload: rawObjectDataResponse.errorTextPayload }
             },
+
         HTTP_Headers: rawObjectDataResponse.HTTP_Headers,
+
         HTTP_Status: rawObjectDataResponse.HTTP_Status
+
       };
+
     }
 
 
@@ -306,11 +322,12 @@ export abstract class AJAX_Service {
 
 
     Logger.throwErrorWithFormattedMessage({
-      errorInstance: new InvalidParameterValueError({
-        customMessage:
-            "Either \"alternatingURI_PathPart\" or \"specificURI_UntilPath\" must be specified with non-empty " +
-              "strings while neither has been."
-      }),
+      errorInstance:
+          new InvalidParameterValueError({
+            customMessage:
+                "Either \"alternatingURI_PathPart\" or \"specificURI_UntilPath\" must be specified with non-empty " +
+                  "strings while neither has been."
+          }),
       title: InvalidParameterValueError.localization.defaultTitle,
       occurrenceLocation: "AJAX_Service.normalizeURI_UntilPath(URI_PathRawDefinition)"
     });

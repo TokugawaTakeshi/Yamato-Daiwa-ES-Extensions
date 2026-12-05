@@ -1,4 +1,4 @@
-# Yamato Daiwa E(CMA)S(cript) Extensions (YDEE)
+# Yamato Daiwa E(CMA)S(cript) Extensions ｟ YDEE ｠
 
 [![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/@yamato-daiwa/es-extensions)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TokugawaTakeshi/Yamato-Daiwa-ES-Extensions/blob/master/CoreLibrary/Package)
@@ -23,9 +23,9 @@ Many of them even should be available natively.
 + ✅ Build-in TypeScript type safety without `any` type.
 + ✅ Oriented to TypeScript users investing the time to quality including type-safety.
 
-Functions names and parameters name may be considered as long and verbose but this is intentional because the API has
+Functions' names and parameters' names may be considered as long and verbose but this is intentional because the API has
   been developed such as the meaning must be clear without the referring of the documentation.
-Such approach is the opposite of short names which provides the quick inputting but it is required to memorize what
+Such approach is the opposite of short names which provides the quick input but requires to memorize what
   each function doing (can you clearly explain the difference between `pop`, `push`, `shift` and `unsift` native methods
   right now?) and reach the documentation each time when forgot. 
 
@@ -65,6 +65,7 @@ npm i @yamato-daiwa/es-extensions -E
 + [AJAX](#ajax)
   + [`AJAX_Service` Class](#ajax_service-class) ([Main Article](Documentation/AJAX/AJAX_Service.md))
   + [`FetchAPI_Service` Class](#fetchapi_service-class) ([Main Article](Documentation/AJAX/FetchAPI_Service.md))
+  + [`URI_QueryParametersConverter` Class](#uri_queryparametersconverter-class) ([Main Article](Documentation/AJAX/URI_QueryParametersConverter.md))
   + [`URI_QueryParametersSerializer` Type](#uri_queryparametersserializer-type)
 + [Arrays](#arrays)
   + [Creating](#creating)
@@ -108,7 +109,8 @@ The facade for the convenient usage of [AJAX](https://developer.mozilla.org/en-U
 
 + Integrated with [RawObjectDataProcessor](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/RawObjectDataProcessor/RawObjectDataProcessor.english.html)
     for validation and, if required, the processing of the response data.
-+ Needs some implementation, but there is [FetchAPI_Service](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/AJAX/FetchAPI_Service/FetchAPI_Service.english.html),
++ Needs some implementation (e. g. based on **axios** or [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest)), 
+    but there is [FetchAPI_Service](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/AJAX/FetchAPI_Service/FetchAPI_Service.english.html),
     the pre-made one.
 
 [📖 Main Article](Documentation/AJAX/AJAX_Service.md)
@@ -122,6 +124,14 @@ Works with all modern browsers, and also stable in Node.js since version **22**.
 
 [📖 Main Article](Documentation/AJAX/FetchAPI_Service.md)
 
+
+#### `URI_QueryParametersConverter` Class
+
+Used for serializing and deserializing of URI query parameters, herewith using the single configuration as default
+  to provide the symmetric transforming of object representation to string and then vice versa.
+The default deserializer in [`AJAX_Service`](#ajax_service-class) since version **1.10.0**.
+
+[📖 Main Article](Documentation/AJAX/URI_QueryParametersConverter.md)
 
 #### `URI_QueryParametersSerializer` Type
 
@@ -300,7 +310,7 @@ console.log(
 ) => Array<number>
 ```
 
-Obviously from the function name, returns the array of indexes of array elements which are satisfied to specified 
+Obviously from the function name, returns the array of indexes of array elements which are satisfies to specified 
   predicate function.
 
 <details open>
@@ -353,12 +363,53 @@ console.log(
 ) => number;
 ```
 
-Returns the index of the array element satisfies the predicate if such element is exactly one, otherwise error will 
-  be thrown or null will be returned depending on dedicated option's value.
+Returns the index of the array element satisfies the predicate if such element is exactly one, otherwise 
+  `UnexpectedEventError` will be thrown or null will be returned depending on dedicated option's value.
+
+<details open>
+  <summary>Examples</summary>
+  <pre><code>
+type Product = { ID: number; title: string; price: number; };
+ 
+const sample: ReadonlyArray&lt;Product&gt; = [
+  { ID: 1, title: "ALPHA", price: 100 },
+  { ID: 2, title: "BRAVO", price: 500 }
+];
+ 
+/* 〚 Output 〛1 */
+console.log(
+  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+    sample, (product: Product): boolean => product.ID === 2
+  )
+);
+ 
+/* 〚 Output 〛null */
+console.log(
+  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+    sample, (product: Product): boolean => product.ID === 3
+  )
+);
+ 
+/* 〚 Output 〛null */
+console.log(
+  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+    sample, (product: Product): boolean => product.price > 50
+  )
+);
+ 
+/* `UnexpectedEventError` will be thrown */
+console.log(
+  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+    sample,
+    (product: Product): boolean => product.ID === 3,
+    { mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true }
+  )
+);
+  </code></pre>
+</details>
 
 [📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/02-RetrievingOfIndexes/getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne/getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne.english.html)
 
-[//]: # (TODO Examples)
 
 #### Retrieving of Subarrays
 ##### cropArray
@@ -433,7 +484,76 @@ In comparison with native [slice](https://developer.mozilla.org/en-US/docs/Web/J
 <details open>
   <summary>Examples</summary>
   <pre><code>
+/* [ Immutable cropping from start ] */
+/* 〚 Output 〛[ "BRAVO", "CHARLIE", "DELTA" ] */
+console.log(
+  cropArray({
+    targetArray: [ "ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO" ],
+    fromStart: true,
+    startingElementNumber__numerationFrom0: 1,
+    endingElementNumber__numerationFrom0__including: 3,
+    mustThrowErrorIfSpecifiedElementsNumbersAreOutOfRange: true,
+    mutably: false
+  })
+);
  
+ 
+/* [ Mutable cropping from start by elements count ] */
+const sample: Array&lt;string&gt; = [ "ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO" ];
+ 
+cropArray({
+  targetArray: sample,
+  fromStart: true,
+  startingElementNumber__numerationFrom1: 2,
+  elementsCount: 3,
+  mustThrowErrorIfSpecifiedElementsNumbersAreOutOfRange: true,
+  mutably: true
+});
+ 
+/* 〚 Output 〛[ "BRAVO", "CHARLIE", "DELTA" ] */
+console.log(sample);
+ 
+ 
+/* [ Immutable cropping from end ] */
+/* 〚 Output 〛[ "ALPHA", "BRAVO", "CHARLIE" ] */
+console.log(
+  cropArray({
+    targetArray: [ "ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO" ],
+    fromEnd: true,
+    rightElementNumber__numerationFrom1_AndRight: 3,
+    untilLeftmostElement: true,
+    mustThrowErrorIfSpecifiedElementsNumbersAreOutOfRange: true,
+    mutably: false
+  })
+);
+ 
+ 
+/* [ Ignoring of out-of-range request ] */
+/* 〚 Output 〛[ "ECHO" ] */
+console.log(
+  cropArray({
+    targetArray: [ "ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO" ],
+    fromStart: true,
+    startingElementNumber__numerationFrom0: 4,
+    elementsCount: 3,
+    mustThrowErrorIfSpecifiedElementsNumbersAreOutOfRange: false,
+    mutably: false
+  })
+);
+ 
+ 
+/* [ Throwing of error for out-of-range request ] */
+/* `InvalidParameterValueError` will be thrown */
+console.log(
+  cropArray({
+    targetArray: [ "ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO" ],
+    fromStart: true,
+    startingElementNumber__numerationFrom0: 4,
+    elementsCount: 3,
+    mustThrowErrorIfSpecifiedElementsNumbersAreOutOfRange: true,
+    mutably: false
+  })
+);
   </code></pre>
 </details>
 
@@ -477,7 +597,61 @@ Adds one or more elements to the start, end or specified position of the target 
 <details open>
   <summary>Examples</summary>
   <pre><code>
+/* [ Mutable adding of one element to start ] */
+const sample1: Array&lt;string&gt; = [ "INITIALLY_EXISTED_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-2" ];
  
+addElementsToArray({
+  targetArray: sample1,
+  newElements: [ "NEW_ELEMENT-1" ],
+  toStart: true,
+  mutably: true
+});
+ 
+/* 〚 Output 〛[ "NEW_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-2" ] */
+console.log(sample1);
+ 
+ 
+/* [ Immutable adding of one element to end ] */
+const sample2: ReadonlyArrayArray&lt;string&gt; = [ "INITIALLY_EXISTED_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-2" ];
+ 
+/* 〚 Output 〛[ "INITIALLY_EXISTED_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-2", "NEW_ELEMENT-1" ] */
+console.log(
+  addElementsToArray({
+    targetArray: sample2,
+    newElements: [ "NEW_ELEMENT-1" ],
+    toEnd: true,
+    mutably: false
+  })
+);
+ 
+/* 〚 Output 〛[ "INITIALLY_EXISTED_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-2" ] */
+console.log(sample2);
+ 
+ 
+/* [ Mutable adding of multiple elements to position (numeration from 0) ] */
+const sample3: ArrayArray&lt;string&gt; = [ "INITIALLY_EXISTED_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-2" ];
+ 
+addElementsToArray({
+  targetArray: sample3,
+  newElements: [ "NEW_ELEMENT-1", "NEW_ELEMENT-2" ],
+  toPosition__numerationFrom0: 1,
+  mutably: true
+});
+ 
+/* 〚 Output 〛[ "INITIALLY_EXISTED_ELEMENT-1", "NEW_ELEMENT-1", "NEW_ELEMENT-2", "INITIALLY_EXISTED_ELEMENT-2" ] */
+console.log(sample3);
+ 
+ 
+/* [ Immutable adding of multiple elements to position (numeration from 1) ] */
+/* 〚 Output 〛[ "INITIALLY_EXISTED_ELEMENT-1", "NEW_ELEMENT-1", "NEW_ELEMENT-2", "INITIALLY_EXISTED_ELEMENT-2" ] */
+console.log(
+  addElementsToArray({
+    targetArray: [ "INITIALLY_EXISTED_ELEMENT-1", "INITIALLY_EXISTED_ELEMENT-2" ],
+    newElements: [ "NEW_ELEMENT-1", "NEW_ELEMENT-2" ],
+    toPosition__numerationFrom1: 2,
+    mutably: false
+  })
+);
   </code></pre>
 </details>
 
