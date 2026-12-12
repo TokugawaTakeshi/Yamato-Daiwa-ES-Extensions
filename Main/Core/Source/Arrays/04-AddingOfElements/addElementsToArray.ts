@@ -47,8 +47,9 @@ export default function addElementsToArray<ArrayElement>(
       >
 ): Array<ArrayElement> {
 
-  const workpiece: Array<ArrayElement> = sourceDataAndOptions.mutably ?
-      sourceDataAndOptions.targetArray : [ ...sourceDataAndOptions.targetArray ];
+   const workpiece: Array<ArrayElement> =
+      sourceDataAndOptions.mutably ?
+          sourceDataAndOptions.targetArray : [ ...sourceDataAndOptions.targetArray ];
 
   if (sourceDataAndOptions.toStart === true) {
     workpiece.unshift(...sourceDataAndOptions.newElements);

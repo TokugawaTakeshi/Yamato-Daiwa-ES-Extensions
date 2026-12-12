@@ -1,6 +1,7 @@
 import { glob as Glob } from "glob";
 import { minimatch } from "minimatch";
 import {
+  appendCharacterIfItDoesNotPresentInLastPosition,
   replaceDoubleBackslashesWithForwardSlashes,
   removeSpecificCharacterFromCertainPosition,
   isUndefined,
@@ -9,7 +10,6 @@ import {
   Logger,
   InvalidParameterValueError
 } from "@yamato-daiwa/es-extensions";
-import appendCharacterIfItDoesNotPresentInLastPosition from "./Temporary/appendCharacterIfItDoesNotPresentInLastPosition";
 
 
 export default class ImprovedGlob {
@@ -17,9 +17,7 @@ export default class ImprovedGlob {
   /** @description Unlike 'glob.sync' supports multiple Glob selectors. */
   public static getFilesAbsolutePathsSynchronously(
     globSelectors: ReadonlyArray<string>,
-    options: Readonly<{
-      alwaysForwardSlashSeparators?: boolean;
-    }> = {}
+    options: Readonly<{ alwaysForwardSlashSeparators?: boolean; }> = {}
   ): Array<string> {
 
     const inclusiveGlobSelectors: Array<string> = [];
@@ -252,10 +250,10 @@ export default class ImprovedGlob {
     }> = polymorphicParameter;
 
     return ImprovedGlob.includingGlobSelectorToExcludingOne(
-        ImprovedGlob.buildAllFilesInCurrentDirectoryAndBelowGlobSelector({
-          basicDirectoryPath: targetDirectoryPath,
-          ...options
-        })
+      ImprovedGlob.buildAllFilesInCurrentDirectoryAndBelowGlobSelector({
+        basicDirectoryPath: targetDirectoryPath,
+        ...options
+      })
     );
   }
 

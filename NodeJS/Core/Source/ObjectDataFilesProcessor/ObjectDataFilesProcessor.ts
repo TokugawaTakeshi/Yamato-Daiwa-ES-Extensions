@@ -10,6 +10,7 @@ import DotEnv from "dotenv";
 import {
   RawObjectDataProcessor,
   Logger,
+  getLastExtensionOfFileName,
   InvalidParameterValueError,
   FileReadingFailedError,
   InvalidExternalDataError,
@@ -18,10 +19,9 @@ import {
   isNull
 } from "@yamato-daiwa/es-extensions";
 import type { PossiblyReadonlyParsedJSON } from "@yamato-daiwa/es-extensions";
-import extractLastExtensionOfFileName from "../Temporary/extractLastExtensionOfFileName";
 
 /* --- YDEE Node.js ------------------------------------------------------------------------------------------------- */
-import isErrnoException from "../isErrnoException";
+import isErrnoException from "../Errors/isErrnoException";
 import FileNotFoundError from "../Errors/FileNotFoundError/FileNotFoundError";
 import PathRefersToDirectoryNotFileError from
     "../Errors/PathRefersToDirectoryNotFileError/PathRefersToDirectoryNotFileError";
@@ -87,7 +87,7 @@ abstract class ObjectDataFilesProcessor {
       dataSchema = compoundParameter.schema;
     } else {
 
-      const fileNameLastExtensionWithoutLeadingDot: string | null = extractLastExtensionOfFileName({
+      const fileNameLastExtensionWithoutLeadingDot: string | null = getLastExtensionOfFileName({
         targetPath: filePath, withLeadingDot: false
       });
 

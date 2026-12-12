@@ -4,38 +4,45 @@
 [![Official plugin](https://img.shields.io/badge/IntelliJ_IDEA_Live_Template_(alias)-rpaebp-blue.svg?style=flat)](https://plugins.jetbrains.com/plugin/17638-yamato-daiwa-es-extensions)
 
 ```
-<ArrayElement>(sourceData: SourceData<ArrayElement>): Result<ArrayElement>
+<ArrayElement>(sourceData: SourceDataAndOptions<ArrayElement>): Result<ArrayElement>
 ```
 
 ```typescript
-export type SourceData<ArrayElement> =
-    Readonly<(
-      {
-        mutably: true;
-        targetArray: Array<ArrayElement>;
-      } |
-      {
-        mutably: false;
-        targetArray: ReadonlyArray<ArrayElement>;
-      }
-    )> &
-    (
-      Replacement<ArrayElement> |
-      Readonly<{ replacements: ReadonlyArray<Replacement<ArrayElement>>; }>
-    );
+type SourceDataAndOptions<ArrayElement> =
 
-export type Replacement<ArrayElement> = Readonly<
-  { predicate: (arrayElement: ArrayElement) => boolean; } &
-  (
-    { newValue: ArrayElement; } |
-    { replacer: (currentValueOfElement: ArrayElement) => ArrayElement; }
-  )
->;
+    Readonly<
+      (
+        {
+          mutably: true;
+          targetArray: Array<ArrayElement>;
+        } |
+        {
+          mutably: false;
+          targetArray: ReadonlyArray<ArrayElement>;
+        }
+      ) &
+      (
+        Replacement<ArrayElement> |
+        Readonly<{ replacements: ReadonlyArray<Replacement<ArrayElement>>; }>
+      )
+    >;
 
-export type Result<ArrayElement> = Readonly<{
-  updatedArray: Array<ArrayElement>;
-  indexesOfReplacedElements: Array<number>;
-}>;
+type Replacement<ArrayElement> =
+
+    Readonly<
+      { predicate: (arrayElement: ArrayElement) => boolean; } &
+      (
+        { newValue: ArrayElement; } |
+        { replacer: (currentValueOfElement: ArrayElement) => ArrayElement; }
+      )
+    >;
+
+type Result<ArrayElement> =
+
+    Readonly<{
+      updatedArray: Array<ArrayElement>;
+      indexesOfReplacedElements: Array<number>;
+    }>;
 ```
 
 Replaces array elements by one or more predicates, herewith the replacing could be mutable or not depending on dedicated

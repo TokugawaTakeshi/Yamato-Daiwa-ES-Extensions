@@ -88,38 +88,6 @@ Promise.all([
   ),
 
   Testing.suite(
-    "explodePathToSegments",
-    async (): Promise<void> =>
-        Testing.test(
-        "Directory of UNIX-like absolute path recognized correctly",
-        (): void => {
-
-          Assert.deepStrictEqual(
-            ImprovedPath.explodePathToSegments("/home/user/dir/file.txt"),
-            [ "/", "home", "user", "dir", "file.txt" ]
-          );
-
-          Assert.deepStrictEqual(
-            ImprovedPath.explodePathToSegments("/file.txt"), [ "/", "file.txt" ]
-          );
-
-          Assert.deepStrictEqual(
-            ImprovedPath.explodePathToSegments("file.txt"), [ "file.txt" ]
-          );
-
-          Assert.deepStrictEqual(
-            ImprovedPath.explodePathToSegments("C:\\path\\dir\\file.txt"), [ "C:", "path", "dir", "file.txt" ]
-          );
-
-          Assert.deepStrictEqual(
-            ImprovedPath.explodePathToSegments("C:\\file.txt"), [ "C:", "file.txt" ]
-          );
-
-        }
-      )
-  ),
-
-  Testing.suite(
     "extractFileNameWithoutExtensionFromPath",
     async (): Promise<void> => {
 

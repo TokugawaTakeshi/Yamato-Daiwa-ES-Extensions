@@ -172,15 +172,15 @@ coreLibrary:
 
               $children:
 
-                replaceArrayElementsByIndexesImmutably:
-                  $heading: "<code>replaceArrayElementsByIndexesImmutably</code>"
-                  $URI: `@All/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably/replaceArrayElementsByIndexesImmutably.${ fileNameLocalizationExtensions }`
+                replaceArrayElementsByIndexes:
+                  $heading: "<code>replaceArrayElementsByIndexes</code>"
+                  $URI: `@All/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes/replaceArrayElementsByIndexes.${ fileNameLocalizationExtensions }`
                   $sectioning:
-                    $specificationFileRelativePath: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably/TableOfContents/replaceArrayElementsByIndexesImmutably.toc.yaml
+                    $specificationFileRelativePath: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes/TableOfContents/replaceArrayElementsByIndexes.toc.yaml
                     $localizations:
-                      english: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably/TableOfContents/replaceArrayElementsByIndexesImmutably.toc.english.yaml
-                      japanese: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably/TableOfContents/replaceArrayElementsByIndexesImmutably.toc.japanese.yaml
-                      russian: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably/TableOfContents/replaceArrayElementsByIndexesImmutably.toc.russian.yaml
+                      english: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes/TableOfContents/replaceArrayElementsByIndexes.toc.english.yaml
+                      japanese: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes/TableOfContents/replaceArrayElementsByIndexes.toc.japanese.yaml
+                      russian: 01-Source/Pages/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes/TableOfContents/replaceArrayElementsByIndexes.toc.russian.yaml
 
                 replaceArrayElementsByPredicates:
                   $heading: "<code>replaceArrayElementsByPredicates</code>"

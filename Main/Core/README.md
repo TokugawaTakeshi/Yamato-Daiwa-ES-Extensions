@@ -659,48 +659,12 @@ console.log(
 
 
 #### Replacing of Elements
+##### replaceArrayElementsByIndexes
 
-<dl>
-
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably/replaceArrayElementsByIndexesImmutably.english.html"><code>replaceArrayElementsByIndexesImmutably</code></a></dt>
-  <dd>
-
- Creates the swallow copy of the target array and replaces the elements by specified indexes.
-    
-  ```
-  <ArrayElement>(
-
-    sourceDataAndOptions:
-
-        { targetArray: ReadonlyArray<ArrayElement>; } &
-
-        (
-          {
-            index: number;
-            newElement: ArrayElement;
-          } |
-          {
-            replacements: ReadonlyArray<{
-              index: number;
-              newElement: ArrayElement;
-            }>;
-          }
-        )
-
-  ): Array<ArrayElement>
-  ```
-
-  </dd>
-
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByPredicates/replaceArrayElementsByPredicates.english.html"><code>replaceArrayElementsByPredicates</code></a></dt>
-  <dd>
-
- Replaces array elements by one or more predicates, herewith the replacing can be mutable or no depending on dedicated option.
-
-  ```
-  <ArrayElement>(
-    sourceDataAndOptions:
-
+```
+<ArrayElement>(
+  sourceDataAndOptions:
+      Readonly<
         (
           {
             mutably: true;
@@ -712,29 +676,79 @@ console.log(
           }
         ) &
         (
-          Replacement<ArrayElement> |
-          { replacements: Array<Replacement<ArrayElement>>; }
+          {
+            index: number;
+            newElement: ArrayElement;
+            replacements?: never;
+          } |
+          {
+            index?: never;
+            newElement?: never;
+            replacements:
+                ReadonlyArray<{
+                  index: number;
+                  newElement: ArrayElement;
+                }>;
+          }
         )
+      >
+) => Array<ArrayElement>
+```
 
-  ): 
-      {
-        updatedArray: Array<ArrayElement>;
-        indexesOfReplacedElements: Array<number>;
-      }
-  ```
+Obviously from the function name, replaces the elements by specified indexes.
+It can be done natively by [bracket notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors),
+  so the main use case of this function is immutable replacement (herewith, in immutable replacement case only array 
+  container will be replaced without deep copying of each element).
 
-  ```ts
-  type Replacement<ArrayElement> = Readonly<
-    { predicate: (arrayElement: ArrayElement) => boolean; } &
-    (
-      { newValue: ArrayElement; } |
-      { replacer: (currentValueOfElement: ArrayElement) => ArrayElement; }
-    )
-  >;
-  ```
-  </dd>
+<details open>
+  <summary>Examples</summary>
+  <pre><code>
+ 
+  </code></pre>
+</details>
 
-</dl>
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes/replaceArrayElementsByIndexes.english.html)
+
+
+##### replaceArrayElementsByPredicates
+
+```
+<ArrayElement>(
+  sourceDataAndOptions:
+
+      (
+        {
+          mutably: true;
+          targetArray: Array<ArrayElement>;
+        } |
+        {
+          mutably: false;
+          targetArray: ReadonlyArray<ArrayElement>;
+        }
+      ) &
+      (
+        Replacement<ArrayElement> |
+        { replacements: Array<Replacement<ArrayElement>>; }
+      )
+
+): 
+    {
+      updatedArray: Array<ArrayElement>;
+      indexesOfReplacedElements: Array<number>;
+    }
+```
+
+Replaces array elements by one or more predicates, herewith the replacing can be mutable or no depending on dedicated option.
+The return value can be annotated as `ReplacingOfArrayElementsByPredicates.Result<ArrrayElement>`.
+
+<details open>
+  <summary>Examples</summary>
+  <pre><code>
+ 
+  </code></pre>
+</details>
+
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByPredicates/replaceArrayElementsByPredicates.english.html)
 
 
 #### Permutations of Elements

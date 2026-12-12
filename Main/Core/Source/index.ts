@@ -36,11 +36,10 @@ export { default as cropArray } from "./Arrays/03-RetrievingOfSubarrays/cropArra
 export { default as addElementsToArray } from "./Arrays/04-AddingOfElements/addElementsToArray";
 
 /* ┅┅┅ Replacing of Elements ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as replaceArrayElementsByIndexesImmutably } from
-    "./Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably";
+export { default as replaceArrayElementsByIndexes } from "./Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes";
 export {
   default as replaceArrayElementsByPredicates,
-  type ReplacingArrayElementsByPredicates
+  type ReplacingOfArrayElementsByPredicates
 } from "./Arrays/05-ReplacingOfElements/replaceArrayElementsByPredicates";
 
 /* ┅┅┅ Permutations of Elements ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
@@ -413,10 +412,10 @@ export { default as addPenultimateFileNameExtension } from
     "./Strings/URI/FilesAndDirectories/FileNameExtensions/addPenultimateFileNameExtension";
 export { default as appendLastFileNameExtension } from
     "./Strings/URI/FilesAndDirectories/FileNameExtensions/appendLastFileNameExtension";
-export { default as extractAllFileNameExtensions } from
-    "./Strings/URI/FilesAndDirectories/FileNameExtensions/extractAllFileNameExtensions";
-export { default as extractLastExtensionOfFileName } from
-    "./Strings/URI/FilesAndDirectories/FileNameExtensions/extractLastExtensionOfFileName";
+export { default as getAllExtensionsOfFileName } from
+    "./Strings/URI/FilesAndDirectories/FileNameExtensions/getAllExtensionsOfFileName";
+export { default as getLastExtensionOfFileName } from
+    "./Strings/URI/FilesAndDirectories/FileNameExtensions/getLastExtensionOfFileName";
 export { default as removeAllFileNameExtensions } from
     "./Strings/URI/FilesAndDirectories/FileNameExtensions/removeAllFileNameExtensions";
 export { default as removeLastFileNameExtensionFromPath } from

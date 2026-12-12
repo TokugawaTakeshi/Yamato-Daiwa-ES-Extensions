@@ -1,14 +1,16 @@
-import { Logger, UnexpectedEventError, isUndefined } from "@yamato-daiwa/es-extensions";
+import isUndefined from "../../../../TypeGuards/EmptyTypes/isUndefined";
+import Logger from "../../../../Logging/Logger";
+import UnexpectedEventError from "../../../../Errors/UnexpectedEvent/UnexpectedEventError";
 
 
-export default function extractLastExtensionOfFileName(
+export default function getLastExtensionOfFileName(
   compoundParameter: Readonly<{
     targetPath: string;
     withLeadingDot: boolean;
   }>
 ): string | null;
 
-export default function extractLastExtensionOfFileName(
+export default function getLastExtensionOfFileName(
   compoundParameter: Readonly<{
     targetPath: string;
     withLeadingDot: boolean;
@@ -17,7 +19,7 @@ export default function extractLastExtensionOfFileName(
 ): string;
 
 
-export default function extractLastExtensionOfFileName(
+export default function getLastExtensionOfFileName(
   compoundParameter: Readonly<{
     targetPath: string;
     withLeadingDot: boolean;
@@ -38,7 +40,7 @@ export default function extractLastExtensionOfFileName(
           `Contrary to expectations, the path ${ compoundParameter.targetPath } has not the file name extension.`
         ),
         title: UnexpectedEventError.localization.defaultTitle,
-        occurrenceLocation: "extractLastExtensionOfFileName(compoundParameter)"
+        occurrenceLocation: "getLastExtensionOfFileName(compoundParameter)"
       });
     }
 

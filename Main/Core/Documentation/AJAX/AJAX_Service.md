@@ -92,7 +92,7 @@ The trailing slash is optional.
 
 
 ## Public Static Methods
-### `setup`
+### setup
 
 ```
 (
@@ -129,14 +129,13 @@ AJAX_Service.setup({
 
 ### Facade Methods
 
-The static methods delegating the execution to the eponymous instance methods.
-The usage of these methods frees from the need to manage the instance of `AJAX_Service` class(which cannot be created without
-  the TypeScript error because the `AJAX_Service` the abstract class), but before use these methods it is required to 
-  set the implementation via `implementation` static class field or 
-  `setup` static method.
+This group of static methods delegating the execution to the eponymous instance methods.
+The usage of these static methods frees from the need to manage the instance of `AJAX_Service`'s inheritor 
+  (`AJAX_Service` itself is the abstract class), but before use these methods it is required to 
+  set the implementation via [`implementation` static field](#implementation) or [`setup` static method](#setup).
   
 
-#### `retrieveData`
+#### retrieveData
 
 ```
 <RawValidResponseData extends PossiblyReadonlyParsedJSON>(
@@ -147,8 +146,8 @@ The usage of these methods frees from the need to manage the instance of `AJAX_S
 Retrieving the data, then validates it by 
   [RawObjectDataProcessor](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/RawObjectDataProcessor/RawObjectDataProcessor.english.html).
 
-+ The data retrieving behavior is implementation-dependent, but the data validation behavior is common.
-+ The implementation will fail the data retrieving with an error, the `DataRetrievingFailedError` will be thrown.
++ The data retrieving behavior is implementation-dependent but the data validation behavior is common.
++ If the implementation will fail the data retrieving with an error, the `DataRetrievingFailedError` will be thrown.
 + If the data will not pass the validation, the `InvalidExternalDataError` will be thrown.
 
 The implementation must support the following options:
@@ -171,15 +170,17 @@ type CompoundParameter =
 where
 
 ```typescript
-type URI_PathRawDefinition = Readonly<
-  { alternatingURI_PathPart: string; } |
-  { specificURI_UntilPath: string; }
->;
+type URI_PathRawDefinition = 
+    Readonly<
+      { alternatingURI_PathPart: string; } |
+      { specificURI_UntilPath: string; }
+    >;
 
-type URI_QueryParametersDefinition = Readonly<{
-  URI_QueryParameters?: Readonly<ReadonlyParsedJSON_Object>;
-  URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
-}>;
+type URI_QueryParametersDefinition = 
+    Readonly<{
+      URI_QueryParameters?: Readonly<ReadonlyParsedJSON_Object>;
+      URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
+    }>;
 ```
 
 The return value is represented by the object will following schema:
@@ -209,64 +210,72 @@ type ObjectDataResponse<ResponseData extends PossiblyReadonlyParsedJSON = Possib
 ```
 
 
-#### `submitData`
+#### submitData
 
 ```
-/* [ Overload No. 1 ] Validation of Response Data */
+/* [ Overload No. 1 ] With Validation of Response Data */
 (
   compoundParameter: AJAX_Service.ObjectDataSubmitting.WithExpectedResponseData.CompoundParameter
 ) => Promise<AJAX_Service.ObjectDataResponse<RawValidResponseData>>;
 
 
-/* [ Overload No. 2 ] No response data expected */
+/* [ Overload No. 2 ] No Response Data Expected */
 (
   compoundParameter: AJAX_Service.ObjectDataSubmitting.WithoutExpectedResponseData.CompoundParameter
 ) => Promise<AJAX_Service.ObjectDataResponse>
 ```
 
-Submitting the data and, optionally, do the same things with response data as `retrieveData` method.
+Submits the data and, optionally, do the same things with response data as `retrieveData` method.
 
 For the case with response data, the implementation must support the following options:
 
 ```typescript
 export type CompoundParameter =
-  URI_PathRawDefinition &
-  URI_QueryParametersDefinition &
-  Readonly<{
-    HTTP_Method?: HTTP_Methods;
-    HTTP_Headers?: HTTP_Headers;
-    requestData: Readonly<ReadonlyParsedJSON_Object>;
-    validResponseDataSpecification: RawObjectDataProcessor.ObjectDataSpecification;
-    mustIncludeCookiesAndAuthenticationHeadersToRequest?: boolean;
-  }>;
+  
+    URI_PathRawDefinition &
+  
+    URI_QueryParametersDefinition &
+  
+    Readonly<{
+      HTTP_Method?: HTTP_Methods;
+      HTTP_Headers?: HTTP_Headers;
+      requestData: Readonly<ReadonlyParsedJSON_Object>;
+      validResponseDataSpecification: RawObjectDataProcessor.ObjectDataSpecification;
+      mustIncludeCookiesAndAuthenticationHeadersToRequest?: boolean;
+    }>;
 ```
 
 where 
 
 ```typescript
-type URI_PathRawDefinition = Readonly<
-  { alternatingURI_PathPart: string; } |
-  { specificURI_UntilPath: string; }
->;
+type URI_PathRawDefinition =
+    Readonly<
+      { alternatingURI_PathPart: string; } |
+      { specificURI_UntilPath: string; }
+    >;
 
-type URI_QueryParametersDefinition = Readonly<{
-  URI_QueryParameters?: Readonly<ReadonlyParsedJSON_Object>;
-  URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
-}>;
+type URI_QueryParametersDefinition = 
+    Readonly<{
+      URI_QueryParameters?: Readonly<ReadonlyParsedJSON_Object>;
+      URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
+    }>;
 ```
 
-For the case without response data, the parameter will not have `validResponseDataSpecification` property:
+For the case without response data, the parameter have no `validResponseDataSpecification` property:
 
 ```typescript
 export type CompoundParameter =
-  URI_PathRawDefinition &
-  URI_QueryParametersDefinition &
-  Readonly<{
-    HTTP_Method?: HTTP_Methods;
-    HTTP_Headers?: HTTP_Headers;
-    requestData: Readonly<ReadonlyParsedJSON_Object>;
-    mustIncludeCookiesAndAuthenticationHeadersToRequest?: boolean;
-  }>;
+  
+    URI_PathRawDefinition &
+      
+    URI_QueryParametersDefinition &
+      
+    Readonly<{
+      HTTP_Method?: HTTP_Methods;
+      HTTP_Headers?: HTTP_Headers;
+      requestData: Readonly<ReadonlyParsedJSON_Object>;
+      mustIncludeCookiesAndAuthenticationHeadersToRequest?: boolean;
+    }>;
 ```
 
 In any case, the return value is represented by the object of the following schema:
@@ -296,9 +305,10 @@ export type ObjectDataResponse<ResponseData extends PossiblyReadonlyParsedJSON =
 
 This way, when `validResponseDataSpecification` not specified, the `data` property of the return value
   will have `PossiblyReadonlyParsedJSON` type.
+An actual value representing the empty response data is implementation dependent, but empty object is recommended.
 
 
-#### `retrieveText`
+#### retrieveText
 
 ```
 (
@@ -312,17 +322,36 @@ The implementation must support the following options:
 
 ```typescript
 export type CompoundParameter =
-  URI_PathRawDefinition &
-  URI_QueryParametersDefinition &
-  Readonly<{
-    HTTP_Method?: HTTP_Methods;
-    HTTP_Headers?: HTTP_Headers;
-    requestData?: ReadonlyParsedJSON_Object;
-    mustIncludeCookiesAndAuthenticationHeadersToRequest?: boolean;
-  }>;
+  
+    URI_PathRawDefinition &
+      
+    URI_QueryParametersDefinition &
+      
+    Readonly<{
+      HTTP_Method?: HTTP_Methods;
+      HTTP_Headers?: HTTP_Headers;
+      requestData?: ReadonlyParsedJSON_Object;
+      mustIncludeCookiesAndAuthenticationHeadersToRequest?: boolean;
+    }>;
 ```
 
-The return value will be represented by the object of the following scema:
+where 
+
+```typescript
+type URI_PathRawDefinition =
+    Readonly<
+      { alternatingURI_PathPart: string; } |
+      { specificURI_UntilPath: string; }
+    >;
+
+type URI_QueryParametersDefinition = 
+    Readonly<{
+      URI_QueryParameters?: Readonly<ReadonlyParsedJSON_Object>;
+      URI_QueryParametersSerializer?: URI_QueryParametersSerializer;
+    }>;
+```
+
+The return value will be represented by the object of the following schema:
 
 ```typescript
 export type TextDataResponse = Readonly<

@@ -3,7 +3,7 @@ import splitString from "../../../splitString";
 import isUndefined from "../../../../TypeGuards/EmptyTypes/isUndefined";
 
 
-export default function extractAllFileNameExtensions(
+export default function getAllExtensionsOfFileName(
   compoundParameter: Readonly<{ targetPath: string; withLeadingDots: boolean; }>
 ): Array<string> {
 

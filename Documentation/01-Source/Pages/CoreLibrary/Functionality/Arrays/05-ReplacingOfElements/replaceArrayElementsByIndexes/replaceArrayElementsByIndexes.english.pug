@@ -3,8 +3,8 @@ extends ../../../../../../../node_modules/@yamato-daiwa/programming_documentatio
 
 block append Requirements
 
-  include ../../../../../../SharedAssets/Markup/SharedAssets.russian.pug
-  include ../../../../../../SharedComponents/SharedComponents.russian.pug
+  include ../../../../../../SharedAssets/Markup/SharedAssets.english.pug
+  include ../../../../../../SharedComponents/SharedComponents.english.pug
 
 
 block append Metadata
@@ -13,9 +13,9 @@ block append Metadata
 
     RegularWebPageTemplate__YDF.configure({
       metadata: {
-        title: buildHTML_PageTitle("replaceArrayElementsByIndexesImmutably"),
+        title: buildHTML_PageTitle("replaceArrayElementsByIndexes"),
         description: MetaDescriptionTemplates.function({
-          functionName: "replaceArrayElementsByIndexesImmutably",
+          functionName: "replaceArrayElementsByIndexes",
           whatFunctionDoes: ""
         })
       },
@@ -27,17 +27,19 @@ block append Metadata
       ]
     });
 
-    YDF.RoutingEmulator.setCurrentRoute("coreLibrary.functionality.arrays.replacingOfElements.replaceArrayElementsByIndexesImmutably");
+    YDF.RoutingEmulator.setCurrentRoute(
+      "coreLibrary.functionality.arrays.replacingOfElements.replaceArrayElementsByIndexes"
+    );
 
     LanguageDropDownList__YDF_DK.setLinks({
-      english: routing.english.coreLibrary.$children.functionality.$children.arrays.$children.
-          replacingOfElements.$children.replaceArrayElementsByIndexesImmutably.$URI,
       japanese: routing.japanese.coreLibrary.$children.functionality.$children.arrays.$children.
-          replacingOfElements.$children.replaceArrayElementsByIndexesImmutably.$URI
+          replacingOfElements.$children.replaceArrayElementsByIndexes.$URI,
+      russian: routing.russian.coreLibrary.$children.functionality.$children.arrays.$children.
+          replacingOfElements.$children.replaceArrayElementsByIndexes.$URI
     });
 
-    const { $sectioning: localizedSectioning } = localizedRouting.coreLibrary.$children.functionality.$children.arrays.
-        $children.replacingOfElements.$children.replaceArrayElementsByIndexesImmutably;
+    const { $sectioning: localizedSectioning } = localizedRouting.coreLibrary.$children.functionality.$children.
+        arrays.$children.replacingOfElements.$children.replaceArrayElementsByIndexes;
 
 
 block append HeadScripts
@@ -52,14 +54,12 @@ block append SpecificContent
   article
 
     +CallableExpressionScheme--YDF_DK({
-      technicalName: "replaceArrayElementsByIndexesImmutably",
-      localizedDescriptiveHeading: "Создать производный массив с заменёнными по индексам элементами",
+      technicalName: "replaceArrayElementsByIndexes",
       headingTag: "h1",
       genericParameters: [ "ArrayElement" ],
       parametersSpecification: [
         {
           genericTechnicalName: "sourceDataAndOptions",
-          localizedName: "Исходные данные",
           type: "SourceDataAndOptions",
           required: true
         }
@@ -72,7 +72,6 @@ block append SpecificContent
           $intersection: [
             {
               targetArray: {
-                localizedInterpretation: "Целевой массив",
                 type: "ReadonlyArray<ArrayElement>",
                 required: true
               }
@@ -80,27 +79,23 @@ block append SpecificContent
             [
               {
                 index: {
-                  localizedInterpretation: "Индекс элемента",
                   type: "number",
                   numbersSet: YDF.RawObjectDataProcessor.NumbersSets.nonNegativeInteger,
                   required: true
                 },
                 newElement: {
-                  localizedInterpretation: "Новый элемент",
                   type: "ArrayElement",
                   required: true
                 }
               },
               {
                 replacements: {
-                  localizedInterpretation: "Замены",
                   type: Array,
                   required: true,
                   element: {
                     type: {
-                      localizedInterpretation: "Замена",
                       name: "Replacement",
-                      anchorOrURI: "REPLACEMENT"
+                      anchorOrURI: "#REPLACEMENT"
                     }
                   }
                 }
@@ -113,13 +108,11 @@ block append SpecificContent
         typeName: "Replacement",
         propertiesSpecification: {
           index: {
-            localizedInterpretation: "Индекс",
             type: Number,
             numbersSet: YDF.RawObjectDataProcessor.NumbersSets.nonNegativeInteger,
             required: true
           },
           newElement: {
-            localizedInterpretation: "Новый элемент",
             type: "ArrayElement",
             required: true
           }
@@ -133,7 +126,7 @@ block append SpecificContent
     })
 
 
-    //- ━━━ Внешние ссылки ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    //- ━━━ External Links ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     +Heading--YDF({
       level: 2,
       text: localizedSectioning.externalLinks.$heading,
@@ -144,19 +137,18 @@ block append SpecificContent
 
       +LinksCardsFlow-ItemWithSVG_Icon--YDF({
         unendorsedExternalURI: GIT_HUB_REPOSITORY_URI_COMMON_PART__ACTUAL_BRANCH__WITH_TRAILING_SLASH +
-            "CoreLibrary/Package/Documentation/Arrays/replaceArrayElementsByIndexesImmutably/" +
-            "replaceArrayElementsByIndexesImmutably.md",
-        title: "Временная англоязычная Markdown-документация"
+            "CoreLibrary/Package/Documentation/Arrays/replaceArrayElementsByIndexes/replaceArrayElementsByIndexes.md",
+        title: "Temporary markdown documentation"
       }): +File__SourceCode--YDF_Icon.LinksCardsFlow--YDF-SVG_Icon
 
       +LinksCardsFlow-ItemWithSVG_Icon--YDF({
         unendorsedExternalURI: GIT_HUB_REPOSITORY_URI_COMMON_PART__ACTUAL_BRANCH__WITH_TRAILING_SLASH +
-            "CoreLibrary/Package/Source/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably.ts",
-        title: "Исходный код"
+            "CoreLibrary/Package/Source/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes.ts",
+        title: "Source code"
       }): +File__SourceCode--YDF_Icon.LinksCardsFlow--YDF-SVG_Icon
 
       +LinksCardsFlow-ItemWithSVG_Icon--YDF({
         unendorsedExternalURI: GIT_HUB_REPOSITORY_URI_COMMON_PART__ACTUAL_BRANCH__WITH_TRAILING_SLASH +
-            "CoreLibrary/Package/Tests/Automated/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexesImmutably.test.ts",
-        title: "Код тестов"
+            "CoreLibrary/Package/Tests/Automated/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes.test.ts",
+        title: "Tests code"
       }): +File__TestCode--YDF_Icon.LinksCardsFlow--YDF-SVG_Icon

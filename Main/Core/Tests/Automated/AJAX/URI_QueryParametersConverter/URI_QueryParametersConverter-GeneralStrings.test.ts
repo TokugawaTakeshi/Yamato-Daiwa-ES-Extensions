@@ -1,4 +1,4 @@
-import { URI_QueryParametersConverter, Logger, type ReadonlyParsedJSON, splitString} from "../../../../Source";
+import { URI_QueryParametersConverter, Logger, type ReadonlyParsedJSON, splitString } from "../../../../Source";
 import Testing from "node:test";
 import Assert from "node:assert";
 

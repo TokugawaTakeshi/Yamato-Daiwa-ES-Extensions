@@ -1,6 +1,6 @@
-# `replaceArrayElementsByIndexesImmutably` - Replace array elements by indexes immutably
+# `replaceArrayElementsByIndexes` - Replace array elements by indexes immutably
 
-[![Official plugin](https://img.shields.io/badge/IntelliJ_IDEA_Live_Template-replaceArrayElementsByIndexesImmutably-blue.svg?style=flat)](https://plugins.jetbrains.com/plugin/17638-yamato-daiwa-es-extensions)
+[![Official plugin](https://img.shields.io/badge/IntelliJ_IDEA_Live_Template-replaceArrayElementsByIndexes-blue.svg?style=flat)](https://plugins.jetbrains.com/plugin/17638-yamato-daiwa-es-extensions)
 [![Official plugin](https://img.shields.io/badge/IntelliJ_IDEA_Live_Template_(alias)-raebii-blue.svg?style=flat)](https://plugins.jetbrains.com/plugin/17638-yamato-daiwa-es-extensions)
 
 
@@ -9,7 +9,7 @@ Such functionality is demanded in some JavaScript frameworks which could not obs
 
 ```
 <ArrayElement>(
-  sourceData:
+  sourceDataAndOptions:
       Readonly<
         { targetArray: ReadonlyArray<ArrayElement>; } &
         (
@@ -28,7 +28,7 @@ Such functionality is demanded in some JavaScript frameworks which could not obs
 ): Array<ArrayElement>
 ```
 
-![IntelliJ IDEA Live template demo](replaceArrayElementsByIndexesImmutably-LiveTemplateDemo.gif)
+![IntelliJ IDEA Live template demo](replaceArrayElementsByIndexes-LiveTemplateDemo.gif)
 
 
 ## Usage
@@ -45,11 +45,13 @@ const sampleArray: Array<Product> = [
   { title: "DELTA", price: 1500 }
 ];
 
-console.log(replaceArrayElementsByIndexesImmutably({
-  targetArray: sampleArray,
-  index: 2,
-  newElement: { title: "GOLF", price: 2000 }
-}));
+console.log(
+  replaceArrayElementsByIndexes({
+    targetArray: sampleArray,
+    index: 2,
+    newElement: { title: "GOLF", price: 2000 }
+  })
+);
 ```
 
 Output:
@@ -66,13 +68,15 @@ Output:
 If you want to replace the multiple element, specify `replacements` with array of replacements:
 
 ```typescript
-console.log(replaceArrayElementsByIndexesImmutably({
-  targetArray: sampleArray,
-  replacements: [
-    { index: 2, newElement: { title: "GOLF", price: 2000 } },
-    { index: 3, newElement: { title: "HOTEL", price: 5000 } }
-  ]
-}))
+console.log(
+  replaceArrayElementsByIndexes({
+    targetArray: sampleArray,
+    replacements: [
+      { index: 2, newElement: { title: "GOLF", price: 2000 } },
+      { index: 3, newElement: { title: "HOTEL", price: 5000 } }
+    ]
+  })
+)
 ```
 
 Output:
@@ -93,6 +97,6 @@ Use [Live templates](https://www.jetbrains.com/help/idea/using-live-templates.ht
 of [IntelliJ IDEA family IDEs](https://www.jetbrains.com/idea/) (including WebStorm sharpened for web development)
 to input the function calling expression quickly (available in [official YDEE plugin](https://plugins.jetbrains.com/plugin/17638-yamato-daiwa-es-extensions)):
 
-![](replaceArrayElementsByIndexesImmutably-LiveTemplateDemo.gif)
+![](replaceArrayElementsByIndexes-LiveTemplateDemo.gif)
 
 If target array has been copied to clipboard preliminarily, it will be immediately substituted.

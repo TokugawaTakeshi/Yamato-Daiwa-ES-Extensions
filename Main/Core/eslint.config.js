@@ -1,4 +1,5 @@
 const YamatoDaiwaStyleGuides = require("@yamato-daiwa/style_guides/ECMAScript");
+const { setNodeJS_Scope, setBrowserJS_Scope } = require("@yamato-daiwa/style_guides/ESLintUtils");
 
 
 module.exports = [
@@ -10,6 +11,32 @@ module.exports = [
   },
 
   ...YamatoDaiwaStyleGuides,
+
+  setBrowserJS_Scope([
+
+    /* ━━━ Cross-environment ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    "Source/AJAX/FetchAPI_Service.ts",
+    "Source/DataMocking/MockGatewayHelpler/MockGatewayHelper.ts",
+    "Source/Logging/Logger.ts"
+
+    /* ━━━ Browser JS Only ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    /* Not planned in main package. */
+
+  ]),
+
+  setNodeJS_Scope([
+
+    /* ━━━ Cross-environment ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    "Source/AJAX/FetchAPI_Service.ts",
+    "Source/DataMocking/MockGatewayHelpler/MockGatewayHelper.ts",
+    "Source/Logging/Logger.ts",
+    "Tests/Manual/**/*.test.ts",
+
+    /* ━━━ Node.js Only ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    "Documentation/**/*.example.ts"
+
+  ]),
+
   {
     languageOptions: {
       parserOptions: {

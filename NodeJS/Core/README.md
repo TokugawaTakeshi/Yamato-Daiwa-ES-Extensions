@@ -50,31 +50,100 @@ For the Jul 2026, the version **20** of Node.js reached the end of life and vers
   Apr 2027.
 
 
-## Functionality
-### Utils
+## Functionality Reference
+### Table of Contents
 
-<dl>
+[//]: # (⚠️ During the markdown processing, npm official site replaces custom anchors like `<a href="#Arrays">Arrays</a>` with)
+[//]: # (  `<h3 id="user-content-AJAX" class="heading-element">AJAX</h3>` what negates the manual anchors management with HTML )
+[//]: # (  syntax. Forces to use normal markdown headings and links with automatic IDs.)
 
-  <dt><a href="https://github.com/TokugawaTakeshi/Yamato-Daiwa-ES-Extensions/blob/master/NodeJS/Package/Documentation/Logging/ConsoleApplicationLogger/ConsoleApplicationLogger.md">ConsoleApplicationLogger</a></dt>
-  <dd>The implementation of <b>ILogger</b> interface for <a href="https://github.com/TokugawaTakeshi/Yamato-Daiwa-ES-Extensions/blob/master/CoreLibrary/Package/Documentation/Logging/Logger/Logger.md">Logger</a> facade and Node.js environment.</dd>
++ [`ConsoleApplicationLogger` Class](#consoleapplicationlogger-class) ([📖 Main Article](https://ee.yamato-daiwa.com/NodeJS/ConsoleCommandsParser/ConsoleCommandsParser.english.html))
++ [`ConsoleCommandsParser` Class](#consolecommandsparser-class) ([📖 Main Article](https://github.com/TokugawaTakeshi/Yamato-Daiwa-ES-Extensions/blob/master/NodeJS/Package/Documentation/Logging/ConsoleApplicationLogger/ConsoleApplicationLogger.md))
++ [`DotEnvFilesGenerator` Class](#dot)
++ [Errors](#errors)
++ [`ImprovedFileSystem` Class](#improvedfilesystem-class)
++ [`ImprovedGlob` Class](#improvedglob-class)
++ [`ImprovedPath` Class](#improvedpath-class)
++ [`NodeJS_Timer` Class](#nodejs_timer-class)
++ [`ObjectDataFilesProcessor` Class](#objectdatafilesprocessor-class)
 
-  <dt><a href="https://ee.yamato-daiwa.com/NodeJS/ConsoleCommandsParser/ConsoleCommandsParser.english.html">ConsoleCommandsParser</a></dt>
-  <dd>Parsing and validating of CLI commands</dd>
 
-  <dt>isErrnoException</dt>
-  <dd>Type guard which checks is value compatible with <b>NodeJS.ErrnoException</b> interface.</dd>
+### `ConsoleApplicationLogger` Class
 
-</dl>
+The implementation of `ILogger` interface for
+  [`Logger` facade](https://github.com/TokugawaTakeshi/Yamato-Daiwa-ES-Extensions/blob/master/CoreLibrary/Package/Documentation/Logging/Logger/Logger.md)
+  facade and Node.js environment.
+
+([📖 Main Article](https://github.com/TokugawaTakeshi/Yamato-Daiwa-ES-Extensions/blob/master/NodeJS/Package/Documentation/Logging/ConsoleApplicationLogger/ConsoleApplicationLogger.md))
 
 
-### Pre-made errors
+### `ConsoleCommandsParser` Class
 
-<dl>
+The type-safe way of parsing and validating of CLI commands.
 
-  <dt>FileNotFoundError</dt>
-  <dd>Intended to be thrown when the file which expected to exist was not found.</dd>
-  
-  <dt>InvalidConsoleCommandError</dt>
-  <dd>Intended to be thrown when the inputted console commands does not match with the manual.</dd>
-  
-</dl>
+[📖 Main Article](https://ee.yamato-daiwa.com/NodeJS/ConsoleCommandsParser/ConsoleCommandsParser.english.html)
+
+
+### `DotEnvFilesGenerator` Class
+
+Generates the dotenv file based on passed data. 
+
+
+### Errors
+#### FileNotFoundError
+
+Intended to be thrown when the file which expected to exist was not found.
+
+
+#### InvalidConsoleCommandError
+
+Intended to be thrown when the inputted console commands does not match with the manual.
+
+
+#### PathRefersToDirectoryNotFileError
+
+Intended to be thrown when the received path referees to directory while expected to be referred to file.
+
+
+#### isErrnoException
+
+```
+isErrnoException(error: unknown) => error is ErrnoException
+```
+
+Checks is passed value is the instance of `Error`, and additionally have `errno`, `code` and other properties of `ErrnoException`.
+Since `ErrnoException` is the interface, it can not be confirmed by `instanceof`. 
+
+
+### `ImprovedFileSystem` Class
+
+Does some this which native [fs](https://nodejs.org/api/fs.html) can not directly, for example:
+
++ Remove the directory with files (`removeDirectoryWithFiles` method)
++ Remove the files from directory but not directory itself (`removeFilesFromDirectory` method)
++ Write file to directory even this directory does not exist (`writeFileToPossiblyNotExistingDirectory` method)
+
+Including synchronous and asynchronous promised API.
+
+
+### `ImprovedGlob` Class
+
+The high-level class for working with Globs.
+Combining the functionality of [glob](https://www.npmjs.com/package/glob) and [minimatch](https://www.npmjs.com/package/minimatch),
+  and provides some additional functionality.
+
+### `ImprovedPath` Class
+
+Does some things which native [path](https://nodejs.org/api/path.html) can not directory.
+Especially, can work always with forward slashes separator independently to OS.
+
+
+### `NodeJS_Timer` Class
+
+The Node.js implementation of `Timer` abstract class from the main package.
+
+
+### `ObjectDataFilesProcessor` Class
+
+Reads the data from the file containing object type data (currently JSON, YAML and DOTENV formats supported), when
+  validating it by [RawObjectDataProcessor](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/RawObjectDataProcessor/RawObjectDataProcessor.english.html).

@@ -4,10 +4,19 @@ import Logger from "../../Logging/Logger";
 import InvalidParameterValueError from "../../Errors/InvalidParameterValue/InvalidParameterValueError";
 
 
-export default function replaceArrayElementsByIndexesImmutably<ArrayElement>(
+export default function replaceArrayElementsByIndexes<ArrayElement>(
   sourceDataAndOptions:
       Readonly<
-        { targetArray: ReadonlyArray<ArrayElement>; } &
+        (
+          {
+            mutably: true;
+            targetArray: Array<ArrayElement>;
+          } |
+          {
+            mutably: false;
+            targetArray: ReadonlyArray<ArrayElement>;
+          }
+        ) &
         (
           {
             index: number;
@@ -17,16 +26,20 @@ export default function replaceArrayElementsByIndexesImmutably<ArrayElement>(
           {
             index?: never;
             newElement?: never;
-            replacements: ReadonlyArray<{
-              index: number;
-              newElement: ArrayElement;
-            }>;
+            replacements:
+                ReadonlyArray<{
+                  index: number;
+                  newElement: ArrayElement;
+                }>;
           }
         )
       >
 ): Array<ArrayElement> {
 
-  const workpiece: Array<ArrayElement> = [ ...sourceDataAndOptions.targetArray ];
+  const workpiece: Array<ArrayElement> =
+      sourceDataAndOptions.mutably ?
+          sourceDataAndOptions.targetArray : [ ...sourceDataAndOptions.targetArray ];
+
   let replacements: ReadonlyArray<{ index: number; newElement: ArrayElement; }>;
 
   if (Array.isArray(sourceDataAndOptions.replacements)) {
@@ -53,7 +66,7 @@ export default function replaceArrayElementsByIndexesImmutably<ArrayElement>(
               "limitations"
       }),
       title: InvalidParameterValueError.localization.defaultTitle,
-      occurrenceLocation: "replaceArrayElementsByIndexesImmutably(sourceDataAndOptions)"
+      occurrenceLocation: "replaceArrayElementsByIndexes(sourceDataAndOptions)"
     });
 
   }

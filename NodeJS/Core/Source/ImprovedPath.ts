@@ -7,7 +7,6 @@ import {
   getLastElementOfArray,
   splitString,
   isNull,
-  isUndefined,
   isString,
   Logger,
   InvalidParameterValueError,
@@ -17,7 +16,8 @@ import {
 
 abstract class ImprovedPath {
 
-  /* ━━━ Path Segment Joining ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* ━━━ Path Segment ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  /* ┅┅┅ Joining ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   public static joinSegments(...pathSegments: ReadonlyArray<string>): string;
 
   public static joinSegments(
@@ -74,6 +74,19 @@ abstract class ImprovedPath {
       });
 
     }
+
+  }
+
+
+  /* ┅┅┅ Exploding ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+  public static explodeToSegments(targetPath: string): Array<string> {
+
+    const normalizedPath: string = Path.normalize(targetPath);
+
+    return [
+      ...normalizedPath.startsWith(Path.sep) ? [ Path.sep ] : [],
+      ...splitString(normalizedPath, Path.sep).filter((pathSegment: string): boolean => pathSegment.length > 0)
+    ];
 
   }
 
@@ -201,6 +214,10 @@ abstract class ImprovedPath {
 
   }
 
+  public static replaceSeparatorsToForwardSlashes(targetPath: string): string {
+    return replaceDoubleBackslashesWithForwardSlashes(targetPath);
+  }
+
 
   // ━━━ TODO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   public static parsePath(targetPath: string): ImprovedPath.ParsingResult {
@@ -231,51 +248,6 @@ abstract class ImprovedPath {
 
   }
 
-  public static replacePathSeparatorsToForwardSlashes(targetPath: string): string {
-    return replaceDoubleBackslashesWithForwardSlashes(targetPath);
-  }
-
-
-  public static explodePathToSegments(targetPath: string): Array<string> {
-
-    /* [ Theory ] 'Path.normalize' not just replacing the path separator to OS dependent. */
-    const normalizedPath: string = ImprovedPath.replacePathSeparatorsToForwardSlashes(Path.normalize(targetPath));
-
-    return [
-      ...normalizedPath.startsWith("/") ? [ "/" ] : [],
-      ...splitString(normalizedPath, "/").filter((pathSegment: string): boolean => pathSegment.length > 0)
-    ];
-
-  }
-
-  public static doesPathEndWithFileNameExtension(
-    namedParameters: Readonly<{
-      targetPath: string;
-      mustConsiderLasPathSegmentBeginsFromDotAsTheFileNameWithoutExtension: boolean;
-    }>
-  ): boolean {
-
-    const lastPathSegment: string | undefined = ImprovedPath.explodePathToSegments(namedParameters.targetPath).at(-1);
-
-    if (isUndefined(lastPathSegment)) {
-      return false;
-    }
-
-
-    if (!lastPathSegment.includes(".") || lastPathSegment.endsWith(".")) {
-      return false;
-    }
-
-    if (lastPathSegment.startsWith(".")) {
-      return namedParameters.mustConsiderLasPathSegmentBeginsFromDotAsTheFileNameWithoutExtension;
-    }
-
-
-    return true;
-
-  }
-
-
   public static extractFileNameWithoutExtensionFromPath(
     namedParameters: Readonly<{ targetPath: string; mustThrowErrorIfLastPathSegmentHasNoDots: false; }>
   ): string | null;
@@ -288,7 +260,7 @@ abstract class ImprovedPath {
     namedParameters: Readonly<{ targetPath: string; mustThrowErrorIfLastPathSegmentHasNoDots: boolean; }>
   ): string | null {
 
-    let targetPathExplodedToSegments: ReadonlyArray<string> = ImprovedPath.explodePathToSegments(namedParameters.targetPath);
+    let targetPathExplodedToSegments: ReadonlyArray<string> = ImprovedPath.explodeToSegments(namedParameters.targetPath);
 
     /* [ Theory ] Currently even empty string path will be exploded to [ "." ] */
     if (targetPathExplodedToSegments.length > 1 && targetPathExplodedToSegments[0] === ".") {
@@ -332,10 +304,10 @@ abstract class ImprovedPath {
     }>
   ): string {
 
-    const targetPath: string = ImprovedPath.replacePathSeparatorsToForwardSlashes(compoundParameter.targetPath);
+    const targetPath: string = ImprovedPath.replaceSeparatorsToForwardSlashes(compoundParameter.targetPath);
 
     /* 〔 Theory 〕 With current implementation, the empty string will be exploded to [ "." ]  */
-    const pathSegments: Array<string> = ImprovedPath.explodePathToSegments(targetPath);
+    const pathSegments: Array<string> = ImprovedPath.explodeToSegments(targetPath);
 
     if (pathSegments.length === 1 && pathSegments[0] === ".") {
       return "/";
