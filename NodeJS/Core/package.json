@@ -1,6 +1,6 @@
 {
   "name": "@yamato-daiwa/es-extensions-nodejs",
-  "version": "1.9.5",
+  "version": "1.9.6",
   "description": "Additional to @yamato-daiwa/es-extensions functionality for Node.js environment. Helper functions and classes aimed to reduce the routine code. Build-in TypeScript type safety.",
   "keywords": [
     "nodejs",
@@ -32,20 +32,20 @@
     "node": ">=22.0.0"
   },
   "peerDependencies": {
-    "@yamato-daiwa/es-extensions": "1.9.5"
+    "@yamato-daiwa/es-extensions": "1.9.6"
   },
   "dependencies": {
     "dotenv": "17.4.2",
-    "glob": "14.0.6",
+    "glob": "15.0.8",
     "json5": "2.2.3",
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.18",
     "yamljs": "0.3.0"
   },
   "devDependencies": {
     "@types/json5": "0.0.30",
     "@types/node": "22.15.31",
     "@types/yamljs": "0.2.34",
-    "@yamato-daiwa/es-extensions": "1.9.5",
+    "@yamato-daiwa/es-extensions": "1.9.6",
     "@yamato-daiwa/style_guides": "0.16.2",
     "rimraf": "6.1.4",
     "tsx": "4.23.15",
@@ -53,11 +53,9 @@
   },
   "overrides": {
     "yamljs": {
-      "argparse": "3.0.3"
+      "argparse": "3.0.3",
+      "glob": "15.0.8"
     }
-  },
-  "allowScripts": {
-    "esbuild": true
   },
   "scripts": {
     "Check Types": "tsc --noEmit",
@@ -67,6 +65,9 @@
     "Rebuild Distributable": "rimraf --glob Distributable/* && tsc -p tsconfig.build.json",
     "Rebuild Distributable and Realize Alpha": "npm run \"Rebuild Distributable\" && npm publish --tag alpha",
     "Rebuild Distributable and Realize RC": "npm run \"Rebuild Distributable\" && npm publish --tag rc"
+  },
+  "allowScripts": {
+    "esbuild": true
   },
   "funding": "https://github.com/TokugawaTakeshi/Yamato-Daiwa-ES-Extensions?sponsor=1"
 }
