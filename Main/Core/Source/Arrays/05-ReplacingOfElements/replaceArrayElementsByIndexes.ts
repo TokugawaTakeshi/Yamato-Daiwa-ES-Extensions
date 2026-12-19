@@ -4,7 +4,7 @@ import Logger from "../../Logging/Logger";
 import InvalidParameterValueError from "../../Errors/InvalidParameterValue/InvalidParameterValueError";
 
 
-export default function replaceArrayElementsByIndexes<ArrayElement>(
+export function replaceArrayElementsByIndexes<ArrayElement>(
   sourceDataAndOptions:
       Readonly<
         (
@@ -78,3 +78,6 @@ export default function replaceArrayElementsByIndexes<ArrayElement>(
   return workpiece;
 
 }
+
+
+export default replaceArrayElementsByIndexes;

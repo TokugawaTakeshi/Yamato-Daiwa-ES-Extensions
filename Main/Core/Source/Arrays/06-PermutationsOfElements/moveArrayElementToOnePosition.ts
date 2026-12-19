@@ -4,42 +4,44 @@ import isNaturalNumberOrZero from "../../TypeGuards/Numbers/isNaturalNumberOrZer
 import isNaturalNumber from "../../TypeGuards/Numbers/isNaturalNumber";
 
 
-export default function moveArrayElementToOnePosition<ArrayElement>(
+export function moveArrayElementToOnePosition<ArrayElement>(
   {
     mutably,
     targetArray,
     toLeft,
     errorMustBeThrownIf,
     ...sourceDataAndOptions
-  }: Readonly<
-    (
-      {
-        mutably: true;
-        targetArray: Array<ArrayElement>;
-      } |
-      {
-        mutably: false;
-        targetArray: ReadonlyArray<ArrayElement>;
-      }
-    ) &
-    (
-      {
-        targetElementNumber__numerationFrom0: number;
-        targetElementNumber__numerationFrom1?: never;
-      } |
-      {
-        targetElementNumber__numerationFrom0?: never;
-        targetElementNumber__numerationFrom1: number;
-      }
-    ) &
-    {
-      toLeft: boolean;
-      errorMustBeThrownIf: Readonly<{
-        elementsCountIsLessThan2: boolean;
-        targetElementNumberIsOutOfRange: boolean;
-      }>;
-    }
-  >
+  }:
+      Readonly<
+        (
+          {
+            mutably: true;
+            targetArray: Array<ArrayElement>;
+          } |
+          {
+            mutably: false;
+            targetArray: ReadonlyArray<ArrayElement>;
+          }
+        ) &
+        (
+          {
+            targetElementNumber__numerationFrom0: number;
+            targetElementNumber__numerationFrom1?: never;
+          } |
+          {
+            targetElementNumber__numerationFrom0?: never;
+            targetElementNumber__numerationFrom1: number;
+          }
+        ) &
+        {
+          toLeft: boolean;
+          errorMustBeThrownIf:
+              Readonly<{
+                elementsCountIsLessThan2: boolean;
+                targetElementNumberIsOutOfRange: boolean;
+              }>;
+        }
+      >
 ): Array<ArrayElement> {
 
   if (targetArray.length < 2) {
@@ -157,3 +159,6 @@ export default function moveArrayElementToOnePosition<ArrayElement>(
   return workpiece;
 
 }
+
+
+export default moveArrayElementToOnePosition;

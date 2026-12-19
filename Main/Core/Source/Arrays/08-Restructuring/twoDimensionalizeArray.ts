@@ -1,11 +1,12 @@
-export default function twoDimensionalizeArray<ArrayElement>(
+export function twoDimensionalizeArray<ArrayElement>(
   {
     targetFlatArray,
     elementsCountPerNestedArray
-  }: Readonly<{
-    targetFlatArray: ReadonlyArray<ArrayElement>;
-    elementsCountPerNestedArray: number;
-  }>
+  }:
+      Readonly<{
+        targetFlatArray: ReadonlyArray<ArrayElement>;
+        elementsCountPerNestedArray: number;
+      }>
 ): Array<Array<ArrayElement>> {
 
   const twoDimensionalArray: Array<Array<ArrayElement>> = [];
@@ -37,3 +38,6 @@ export default function twoDimensionalizeArray<ArrayElement>(
   return twoDimensionalArray;
 
 }
+
+
+export default twoDimensionalizeArray;

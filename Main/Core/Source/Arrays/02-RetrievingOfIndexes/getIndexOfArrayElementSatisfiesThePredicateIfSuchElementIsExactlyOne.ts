@@ -2,18 +2,18 @@ import Logger from "../../Logging/Logger";
 import UnexpectedEventError from "../../Errors/UnexpectedEvent/UnexpectedEventError";
 
 
-export default function getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne<ArrayElement>(
+export function getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne<ArrayElement>(
   targetArray: ReadonlyArray<ArrayElement>, predicate: (arrayElement: ArrayElement) => boolean
 ): number | null;
 
-export default function getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne<ArrayElement>(
+export function getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne<ArrayElement>(
   targetArray: ReadonlyArray<ArrayElement>,
   predicate: (arrayElement: ArrayElement) => boolean,
   options: Readonly<{ mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true; }>
 ): number;
 
 
-export default function getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne<ArrayElement>(
+export function getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne<ArrayElement>(
   targetArray: ReadonlyArray<ArrayElement>,
   predicate: (arrayElement: ArrayElement) => boolean,
   options: Readonly<{ mustThrowErrorIfElementNotFoundOrMatchesAreMultiple?: true; }> = {}
@@ -68,3 +68,6 @@ export default function getIndexOfArrayElementSatisfiesThePredicateIfSuchElement
   return indexesOfAllElementsSatisfiesThePredicate[0];
 
 }
+
+
+export default getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne;

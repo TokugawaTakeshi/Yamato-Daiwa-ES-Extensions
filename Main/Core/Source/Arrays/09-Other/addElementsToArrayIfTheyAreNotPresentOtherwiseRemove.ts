@@ -7,7 +7,7 @@ import Logger from "../../Logging/Logger";
 import InvalidParameterValueError from "../../Errors/InvalidParameterValue/InvalidParameterValueError";
 
 
-export default function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<
+export function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<
   ArrayElement extends number | bigint | string | boolean
 >(
   compoundParameter:
@@ -55,7 +55,7 @@ export default function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<
       >
 ): Array<ArrayElement>;
 
-export default function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<
+export function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<
   ArrayElement extends Exclude<unknown, number | bigint | string | boolean>
 >(
   compoundParameter:
@@ -110,7 +110,7 @@ export default function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<
 ): Array<ArrayElement>;
 
 
-export default function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<ArrayElement>(
+export function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<ArrayElement>(
   compoundParameter:
       Readonly<
         (
@@ -162,29 +162,33 @@ export default function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<Arr
       >
 ): Array<ArrayElement> {
 
-  const indexesOfTargetElements: ReadonlyArray<number> = getIndexesOfSatisfiesThePredicateArrayElements(
-    compoundParameter.targetArray,
-    "targetElement" in compoundParameter ?
-        compoundParameter.targetElementFinder ??
-            ((element: ArrayElement): boolean => element === compoundParameter.targetElement) :
-        compoundParameter.targetElementsFinder ??
-          ((element: ArrayElement): boolean => compoundParameter.targetElements.includes(element))
-  );
+  const indexesOfTargetElements: ReadonlyArray<number> =
+      getIndexesOfSatisfiesThePredicateArrayElements(
+        compoundParameter.targetArray,
+        "targetElement" in compoundParameter ?
+            compoundParameter.targetElementFinder ??
+                ((element: ArrayElement): boolean => element === compoundParameter.targetElement) :
+            compoundParameter.targetElementsFinder ??
+              ((element: ArrayElement): boolean => compoundParameter.targetElements.includes(element))
+      );
 
-  const workpiece: Array<ArrayElement> = compoundParameter.mutably ?
-      compoundParameter.targetArray : [ ...compoundParameter.targetArray ];
+  const workpiece: Array<ArrayElement> =
+      compoundParameter.mutably ?
+          compoundParameter.targetArray : [ ...compoundParameter.targetArray ];
 
   if (indexesOfTargetElements.length > 0) {
     return removeArrayElementsByIndexes({
       targetArray: workpiece,
       indexes: indexesOfTargetElements,
       mutably: compoundParameter.mutably
-    }).updatedArray;
+    }).
+        updatedArray;
   }
 
 
   const newElements: ReadonlyArray<ArrayElement> =
-      "targetElements" in compoundParameter ? compoundParameter.targetElements : [ compoundParameter.targetElement ];
+      "targetElements" in compoundParameter ?
+          compoundParameter.targetElements : [ compoundParameter.targetElement ];
 
   if ("addingToStart" in compoundParameter) {
     workpiece.unshift(...newElements);
@@ -227,3 +231,6 @@ export default function addElementsToArrayIfTheyAreNotPresentOtherwiseRemove<Arr
   return workpiece;
 
 }
+
+
+export default addElementsToArrayIfTheyAreNotPresentOtherwiseRemove;

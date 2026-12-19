@@ -33,10 +33,10 @@
   },
   "devDependencies": {
     "@types/node": "22.15.31",
-    "@yamato-daiwa/style_guides": "0.17.0-alpha.3",
-    "rimraf": "6.1.4",
+    "@yamato-daiwa/style_guides": "0.17.0-alpha.4",
+    "rimraf": "6.1.5",
     "timezone-mock": "1.4.3",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "6.0.3"
   },
   "scripts": {

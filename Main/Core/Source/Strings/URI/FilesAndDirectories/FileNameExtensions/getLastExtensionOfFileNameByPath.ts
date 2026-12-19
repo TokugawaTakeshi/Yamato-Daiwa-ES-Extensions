@@ -3,14 +3,14 @@ import Logger from "../../../../Logging/Logger";
 import UnexpectedEventError from "../../../../Errors/UnexpectedEvent/UnexpectedEventError";
 
 
-export default function getLastExtensionOfFileName(
+export default function getLastExtensionOfFileNameByPath(
   compoundParameter: Readonly<{
     targetPath: string;
     withLeadingDot: boolean;
   }>
 ): string | null;
 
-export default function getLastExtensionOfFileName(
+export default function getLastExtensionOfFileNameByPath(
   compoundParameter: Readonly<{
     targetPath: string;
     withLeadingDot: boolean;
@@ -19,7 +19,7 @@ export default function getLastExtensionOfFileName(
 ): string;
 
 
-export default function getLastExtensionOfFileName(
+export default function getLastExtensionOfFileNameByPath(
   compoundParameter: Readonly<{
     targetPath: string;
     withLeadingDot: boolean;

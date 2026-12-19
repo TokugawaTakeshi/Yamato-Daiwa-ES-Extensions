@@ -3,15 +3,15 @@ import Logger from "../../Logging/Logger";
 import UnexpectedEventError from "../../Errors/UnexpectedEvent/UnexpectedEventError";
 
 
-export default function getLastElementOfArray<ArrayElement>(targetArray: ReadonlyArray<ArrayElement>): ArrayElement | null;
+export function getLastElementOfArray<ArrayElement>(targetArray: ReadonlyArray<ArrayElement>): ArrayElement | null;
 
-export default function getLastElementOfArray<ArrayElement>(
+export function getLastElementOfArray<ArrayElement>(
   targetArray: ReadonlyArray<ArrayElement>,
   options: Readonly<{ mustThrowErrorIfArrayIsEmpty: true; }>
 ): ArrayElement;
 
 
-export default function getLastElementOfArray<ArrayElement>(
+export function getLastElementOfArray<ArrayElement>(
   targetArray: ReadonlyArray<ArrayElement>,
   options?: Readonly<{ mustThrowErrorIfArrayIsEmpty: true; }>
 ): ArrayElement | null {
@@ -40,3 +40,6 @@ export default function getLastElementOfArray<ArrayElement>(
   return lastElementOfTargetArray;
 
 }
+
+
+export default getLastElementOfArray;

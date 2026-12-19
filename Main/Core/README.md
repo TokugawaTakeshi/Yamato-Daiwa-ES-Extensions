@@ -67,6 +67,7 @@ npm i @yamato-daiwa/es-extensions -E
   + [`FetchAPI_Service` Class](#fetchapi_service-class) ([Main Article](Documentation/AJAX/FetchAPI_Service.md))
   + [`URI_QueryParametersConverter` Class](#uri_queryparametersconverter-class) ([Main Article](Documentation/AJAX/URI_QueryParametersConverter.md))
   + [`URI_QueryParametersSerializer` Type](#uri_queryparametersserializer-type)
+  
 + [Arrays](#arrays)
   + [Creating](#creating)
     + [`createArrayOfNaturalNumbers`](#createarrayofnaturalnumbers) ([Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/00-Creating/createArrayOfNaturalNumbers/createArrayOfNaturalNumbers.english.html))
@@ -81,13 +82,26 @@ npm i @yamato-daiwa/es-extensions -E
   + [Adding of Elements](#adding-of-elements)
     + [`addElementsToArray`](#addelementstoarray) ([Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/04-AddingOfElements/addElementsToArray/addElementsToArray.english.html))
   + [Replacing of Elements](#replacing-of-elements)
+    + [`replaceArrayElementsByIndexes`](#replacearrayelementsbyindexes) ([Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes/replaceArrayElementsByIndexes.english.html)) 
+    + [`replaceArrayElementsByPredicates`](#replacearrayelementsbypredicates) ([Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/05-ReplacingOfElements/replaceArrayElementsByPredicates/replaceArrayElementsByPredicates.english.html))
   + [Permutations of Elements](#permutations-of-elements)
+    + [`moveArrayElementToOnePosition`](#movearrayelementtooneposition) ([📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/06-PermutationsOfElements/moveArrayElementToOnePosition/moveArrayElementToOnePosition.english.html))
+    + [`orderArrayOfObjectTypeElementsByMultipleFields`](#orderarrayofobjecttypeelementsbymultiplefields)
+    + [`swapArrayElements`](#swaparrayelements) ([📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/06-PermutationsOfElements/swapArrayElements/swapArrayElements.english.html)) 
   + [Removing of Elements](#removing-of-elements)
+    + [`removeAllElementsFromArray`](#removeallelementsfromarray)
+    + [`removeArrayElementsByIndexes`](#removearrayelementsbyindexes)
+    + [`removeArrayElementsByPredicates`](#removearrayelementsbypredicates)
   + [Restructuring](#restructuring)
+    + [`twoDimensionalizeArray`](#twodimensionalizearray) ([📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/08-Restructuring/twoDimensionalizeArray/twoDimensionalizeArray.english.html)) 
   + [Other](#other)
+    + [`addElementsToArrayIfTheyAreNotPresentOtherwiseRemove`](#addelementstoarrayiftheyarenotpresentotherwiseremove) ([📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/09-Other/addElementsToArrayIfTheyAreNotPresentOtherwiseRemove/addElementsToArrayIfTheyAreNotPresentOtherwiseRemove.english.html))
+    + [`readonlyArrayToMutableOne`](#readonlyarraytomutableone) ([📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/09-Other/readonlyArrayToMutableOne/readonlyArrayToMutableOne.english.html))
+    
 + [Data Mocking](#data-mocking)
   + [`DataMocking` Class/Namespace](#datamocking-classnamespace)
   + [`MockGatewayHelper` Class/Namespace ](#mockgatewayhelper-classnamespace-)
+  
 + [Date and Time](#date-and-time)
   + [`CalendarBuilder` Class](#calendarbuilder-class)
   + [`convert24_HoursFormatTo12_HoursFormat`](#convert24_hoursformatto12_hoursformat)
@@ -752,327 +766,447 @@ The return value can be annotated as `ReplacingOfArrayElementsByPredicates.Resul
 
 
 #### Permutations of Elements
+##### moveArrayElementToOnePosition
 
-<dl>
+```
+<ArrayElement>(
 
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/06-PermutationsOfElements/moveArrayElementToOnePosition/moveArrayElementToOnePosition.english.html"><code>moveArrayElementToOnePosition</code></a></dt>
-  <dd>
+  sourceDataAndOptions:
+  
+      (
+        {
+          mutably: true;
+          targetArray: Array<ArrayElement>;
+        } |
+        {
+          mutably: false;
+          targetArray: ReadonlyArray<ArrayElement>;
+        }
+      ) &
 
- Moves specified by an index element to left or to right, herewith the ousted element will be placed to position of target one.
-    Mutable and immutable swapping are available.
+      (
+        { targetElementNumber__numerationFrom0: number; } |
+        { targetElementNumber__numerationFrom1: number; }
+      ) &
 
-   ```
-   <ArrayElement>(
+      {
+        toLeft: boolean;
+        errorMustBeThrownIf: {
+          elementsCountIsLessThan2: boolean;
+          targetElementNumberIsOutOfRange: boolean;
+        }
+      }
+   
+) => Array<ArrayElement>
+```
+Moves specified by an index element to left or to right, herewith the ousted element will be placed to position of target one.
 
-     sourceDataAndOptions:
-      
-         (
-           {
-             mutably: true;
-             targetArray: Array<ArrayElement>;
-           } |
-           {
-             mutably: false;
-             targetArray: ReadonlyArray<ArrayElement>;
-           }
-         ) &
-         (
-           { targetElementNumber__numerationFrom0: number; } |
-           { targetElementNumber__numerationFrom1: number; }
-         ) &
-         {
-           toLeft: boolean;
-           errorMustBeThrownIf: {
-             elementsCountIsLessThan2: boolean;
-             targetElementNumberIsOutOfRange: boolean;
-           }
-         }
++ Mutable and immutable swappings are available.
++ Must specify explicitly when error must be thrown.
+
+<details open>
+  <summary>Examples</summary>
+  <pre><code>
+ 
+  </code></pre>
+</details>
+
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/06-PermutationsOfElements/moveArrayElementToOnePosition/moveArrayElementToOnePosition.english.html)
+
+
+##### orderArrayOfObjectTypeElementsByMultipleFields
+
+```
+<ObjectTypeElement extends ArbitraryObject>(
+  {
+    targetArray,
+    mutably,
+    elementsComparers,
+    finalElementsStableComparer
+  }:
+      (
+        {
+          targetArray: ReadonlyArray<ObjectTypeElement>;
+          mutably: false;
+        } |
+        {
+          targetArray: Array<ObjectTypeElement>;
+          mutably: true;
+        }
+      ) &
+      {
+        elementsComparers: ReadonlyArray<ObjectTypeElementsArrayOrdererByMultipleFields.ElementsComparer<ObjectTypeElement>>;
+        finalElementsStableComparer: ObjectTypeElementsArrayOrdererByMultipleFields.ElementsStableComparer<ObjectTypeElement>;
+      }
+) => Array<ObjectTypeElement> 
+```
+
+Obviously from the function name, orders the object type elements of array by multiple fields.
+
++ Unlike native [`Array.prototype.sort`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort),
+    the elements comparing function (more exactly — "functions", because we are comparing by multiple fields),
+    must be explicitly specified.
+  Particularly, if field by which you are comparing the objects are optional, you must to decide how to compare empty 
+    values (`undefined` and/or `null`).
++ The elements comparing functions passed via `elementsComparers` are being applied in order as specified.
++ To provide the stable sorting (constant order for "equals" elements), it is required to additionally specify the 
+    function via `finalElementsStableComparer` which decides how to order the "equals" elements.
+  If objects has unique (at least among the array) IDs, than comparing by these IDs is the recommended solution for most 
+    cases.
++ The related types has been declared inside `ObjectTypeElementsArrayOrdererByMultipleFields` namespace:
+
+```ts
+namespace ObjectTypeElementsArrayOrdererByMultipleFields {
+
+  type ElementsComparer<ArrayElement> =
+      (oneElement: ArrayElement, otherElement: ArrayElement) => ElementsComparer.Result;
+
+  namespace ElementsComparer {
+    export type Result = 
+        Readonly<
+          { firstElementIsStrictlyGreater: true; } |
+          { elementsAreEquals: true; } |
+          { firstElementIsStrictlySmaller: true; }
+        >;
+  }
+
+  type SimilarElementsGroup<ArrayElement> = { elements: Array<ArrayElement>; };
+
+
+  type ElementsStableComparer<ArrayElement> =
+      (oneElement: ArrayElement, otherElement: ArrayElement) => ElementsStableComparer.Result;
+
+  namespace ElementsStableComparer {
+    export type Result = Readonly<{ firstElementIsStrictlyGreater: boolean; }>;
+  }
+
+}
+```
+
+<details open>
+  <summary>Examples</summary>
+  <pre><code>
+ 
+  </code></pre>
+</details>
+
+
+##### swapArrayElements
+
+```
+<ArrayElement>(
+
+  sourceDataAndOptions:
+
+      (
+        {
+          mutably: true;
+          targetArray: Array<ArrayElement>;
+        } |
+        {
+          mutably: false;
+          targetArray: ReadonlyArray<ArrayElement>;
+        }
+      ) &
+
+      {
+     
+        oneElement: 
        
-   ): Array<ArrayElement>
-   ```
+            {
+              position__numerationFrom0: number;
+              mustThrowErrorIfNotFound: boolean;
+            } |
+            {
+              position__numerationFrom1: number;
+              mustThrowErrorIfNotFound: boolean;
+            } |
+            { isLastOne: true; } |
+            {
+              finder: (arrayElement: ArrayElement) => boolean;
+              mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: boolean;
+            };
+       
+        otherElement: 
+       
+            {
+              position__numerationFrom0: number;
+              mustThrowErrorIfNotFound: boolean;
+            } |
+            {
+              position__numerationFrom1: number;
+              mustThrowErrorIfNotFound: boolean;
+            } |
+            { isLastOne: true; } |
+            {
+              finder: (arrayElement: ArrayElement) => boolean;
+              mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: boolean;
+             }
+       
+      } &
+      
+      {
+        mustThrowErrorIfTargetArrayIsEmpty: boolean;
+        mustThrowErrorIfSpecifiedBothElementsRefersToSamePosition: boolean;
+      }
 
-  </dd>
+) => Array<ArrayElement>
+```
 
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/06-PermutationsOfElements/swapArrayElements/swapArrayElements.english.html"><code>swapArrayElements</code></a></dt>
-  <dd>
+Swaps two array elements, not obligatory the siblings.
 
- <p>Swaps two array elements, not obligatory the siblings.</p>
-    <ul>
-      <li>Each element can be specified by index, by number from 1 or via predicate.</li>
-      <li>Mutable and immutable swapping are available</li>
-    </ul>
++ Each element can be specified by index, by number from 1 or via predicate.
++ Mutable and immutable swapping are available
++ It is required to specify the behavior for some particular cases, e. g. when target array is empty.
 
-   ```
-   <ArrayElement>(
+<details open>
+  <summary>Examples</summary>
+  <pre><code>
+ 
+  </code></pre>
+</details>
 
-     sourceDataAndOptions:
-
-         (
-           {
-             mutably: true;
-             targetArray: Array<ArrayElement>;
-           } |
-           {
-             mutably: false;
-             targetArray: ReadonlyArray<ArrayElement>;
-           }
-         ) &
-
-         {
-         
-           oneElement: 
-           
-               {
-                 position__numerationFrom0: number;
-                 mustThrowErrorIfNotFound: boolean;
-               } |
-               {
-                 position__numerationFrom1: number;
-                 mustThrowErrorIfNotFound: boolean;
-               } |
-               { isLastOne: true; } |
-               {
-                 finder: (arrayElement: ArrayElement) => boolean;
-                 mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: boolean;
-               };
-           
-           otherElement: 
-           
-               {
-                 position__numerationFrom0: number;
-                 mustThrowErrorIfNotFound: boolean;
-               } |
-               {
-                 position__numerationFrom1: number;
-                 mustThrowErrorIfNotFound: boolean;
-               } |
-               { isLastOne: true; } |
-               {
-                 finder: (arrayElement: ArrayElement) => boolean;
-                 mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: boolean;
-               }
-           
-         } &
-          
-         {
-           mustThrowErrorIfTargetArrayIsEmpty: boolean;
-           mustThrowErrorIfSpecifiedBothElementsRefersToSamePosition: boolean;
-         }
-
-   ): Array<ArrayElement>
-   ```
-
-  </dd>
-
-</dl>
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/06-PermutationsOfElements/swapArrayElements/swapArrayElements.english.html)
 
 
 #### Removing of Elements
+##### removeAllElementsFromArray
 
-<dl>
+```
+<ArrayElement>(targetArray: Array<ArrayElement>) => Array<ArrayElement>
+```
 
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/07-RemovingOfElements/removeArrayElementsByIndexes/removeArrayElementsByIndexes.english.html"><code>removeArrayElementsByIndexes</code></a></dt>
-  <dd>
+Obviously from the function name, removes all elements from target array.
+Mutable removing only available because if you are need the immutable removing just use and empty array. 
 
- Removes array elements by indexes, herewith the removing can be mutable or no depending on the dedicated option.
 
-   ```
-   (
-     compoundParameter:
-      
-         (
-           {
-             mutably: true;
-             targetArray: Array<ArrayElement>;
-           } |
-           {
-             mutably: false;
-             targetArray: ReadonlyArray<ArrayElement>;
-           }
-         ) &
-         { indexes: number | ReadonlyArray<number>; }
-     
-   ): 
-       {
-         updatedArray: Array<ArrayElement>;
-         removedElements: Array<ArrayElement>;
-       }
-   ```
+##### removeArrayElementsByIndexes
 
-  </dd>
+```
+<ArrayElement>(
+  sourceDataAndOptions:
+      Readonly<
+        (
+          {
+            mutably: true;
+            targetArray: Array<ArrayElement>;
+          } |
+          {
+            mutably: false;
+            targetArray: ReadonlyArray<ArrayElement>;
+          }
+        ) &
+        { indexes: number | ReadonlyArray<number>; }
+      >
+) => 
+    {
+      updatedArray: Array<ArrayElement>;
+      removedElements: Array<ArrayElement>;
+    }
+```
 
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/07-RemovingOfElements/removeArrayElementsByPredicates/removeArrayElementsByPredicates.english.html"><code>removeArrayElementsByPredicates</code></a></dt>
-  <dd>
+Removes array elements by indexes, herewith the removing can be mutable or no depending on the dedicated option.
 
- Removes array elements by one or more predicates, herewith the removing can be mutable or not depending on the dedicated option.
+<details open>
+  <summary>Examples</summary>
+  <pre><code>
+ 
+  </code></pre>
+</details>
 
-   ```
-   <ArrayElement>(
-   
-     compoundParameter:
-     
-         (
-           {
-             mutably: true;
-             targetArray: Array<ArrayElement>;
-           } |
-           {
-             mutably: false;
-             targetArray: ReadonlyArray<ArrayElement>;
-           }
-         ) &
-         
-         (
-           { predicate: (arrayElement: ArrayElement) => boolean; } |
-           { predicates: ReadonlyArray<(arrayElement: ArrayElement) => boolean>; }
-         )
-     
-   ): 
-   
-       {
-         updatedArray: Array<ArrayElement>;
-         removedElements: Array<ArrayElement>;
-         indexesOfRemovedElements: Array<number>;
-       }    
-   ```
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/07-RemovingOfElements/removeArrayElementsByIndexes/removeArrayElementsByIndexes.english.html)
 
-  </dd>
 
-</dl>
+##### removeArrayElementsByPredicates
+
+```
+<ArrayElement>(
+  {
+    targetArray,
+    mutably,
+    ...sourceData
+  }:
+      Readonly<
+        (
+          {
+            mutably: true;
+            targetArray: Array<ArrayElement>;
+          } |
+          {
+            mutably: false;
+            targetArray: ReadonlyArray<ArrayElement>;
+          }
+        ) &
+        (
+          { predicate: (arrayElement: ArrayElement) => boolean; } |
+          { predicates: ReadonlyArray<(arrayElement: ArrayElement) => boolean>; }
+        )
+      >
+) =>
+    {
+      updatedArray: Array<ArrayElement>;
+      removedElements: Array<ArrayElement>;
+      indexesOfRemovedElements: Array<number>;
+    }
+```
+
+Removes array elements by one or more predicates, herewith the removing can be mutable or not depending on the dedicated option.
+
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/07-RemovingOfElements/removeArrayElementsByPredicates/removeArrayElementsByPredicates.english.html)
 
 
 #### Restructuring
+##### twoDimensionalizeArray
 
-<dl>
+```
+<ArrayElement>(
+  {
+    targetFlatArray,
+    elementsCountPerNestedArray
+  }: 
+      {
+        targetFlatArray: ReadonlyArray<ArrayElement>;
+        elementsCountPerNestedArray: number;
+      }
+) => Array<Array<ArrayElement>>
+```
 
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/08-Restructuring/twoDimensionalizeArray/twoDimensionalizeArray.english.html"><code>twoDimensionalizeArray</code></a></dt>
-  <dd>
-    
- Converts a flat array to a 2-dimensional array with nested arrays of fixed elements count.
-  
-   ```
-   <ArrayElement>(
-     {
-       targetFlatArray,
-       elementsCountPerNestedArray
-     }: 
-         {
-           targetFlatArray: Array<ArrayElement>;
-           elementsCountPerNestedArray: number;
-         }
-   ): 
-      Array<Array<ArrayElement>>
-   ```     
-    
-</dd>
+Converts a flat array to a 2-dimensional array with nested arrays of fixed elements count.
 
-</dl>
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/08-Restructuring/twoDimensionalizeArray/twoDimensionalizeArray.english.html)
 
 
-##### Other
+#### Other
+##### addElementsToArrayIfTheyAreNotPresentOtherwiseRemove
 
-<dl>
+```
+/** @description [ 1st overload ] The array of primitive type elements */
+<ArrayElement extends Exclude<unknown, number | bigint | string | boolean>>(
+  compoundParameter:
+      Readonly<
+        (
+          {
+            targetElement: ArrayElement;
+            targetElementFinder: (arrayElement: ArrayElement) => boolean;
+          } |
+          {
+            targetElements: ReadonlyArray<ArrayElement>;
+            targetElementsFinder: (arrayElement: ArrayElement) => boolean;
+          }
+        ) &
+        (
+          {
+            addingToStart: true;
+            addingToEnd?: undefined;
+            addingToPosition__numerationFrom0?: undefined;
+            addingToPosition__numerationFrom1?: undefined;
+          } |
+          {
+            addingToEnd: true;
+            addingToStart?: undefined;
+            addingToPosition__numerationFrom0?: undefined;
+            addingToPosition__numerationFrom1?: undefined;
+          } |
+          {
+            addingToPosition__numerationFrom0: number;
+            addingToStart?: undefined;
+            addingToEnd?: undefined;
+            addingToPosition__numerationFrom1?: undefined;
+          } |
+          {
+            addingToPosition__numerationFrom1: number;
+            addingToStart?: undefined;
+            addingToEnd?: undefined;
+            addingToPosition__numerationFrom0?: undefined;
+          }
+        ) &
+        (
+          {
+            mutably: true;
+            targetArray: Array<ArrayElement>;
+          } |
+          {
+            mutably: false;
+            targetArray: ReadonlyArray<ArrayElement>;
+          }
+        )
+      >
+): Array<ArrayElement>
 
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/09-Other/addElementsToArrayIfTheyAreNotPresentOtherwiseRemove/addElementsToArrayIfTheyAreNotPresentOtherwiseRemove.english.html"><code>addElementsToArrayIfTheyAreNotPresentOtherwiseRemove</code></a></dt>
-  <dd>
+/** @description [ 2nd overload ] The array of non-primitive type elements */
+<ArrayElement>(
+  compoundParameter:
+      Readonly<
+        (
+          {
+            targetElement: ArrayElement;
+            targetElementFinder?: (arrayElement: ArrayElement) => boolean;
+          } |
+          {
+            targetElements: ReadonlyArray<ArrayElement>;
+            targetElementsFinder?: (arrayElement: ArrayElement) => boolean;
+          }
+        ) &
+        (
+          {
+            addingToStart: true;
+            addingToEnd?: undefined;
+            addingToPosition__numerationFrom0?: undefined;
+            addingToPosition__numerationFrom1?: undefined;
+          } |
+          {
+            addingToEnd: true;
+            addingToStart?: undefined;
+            addingToPosition__numerationFrom0?: undefined;
+            addingToPosition__numerationFrom1?: undefined;
+          } |
+          {
+            addingToPosition__numerationFrom0: number;
+            addingToStart?: undefined;
+            addingToEnd?: undefined;
+            addingToPosition__numerationFrom1?: undefined;
+          } |
+          {
+            addingToPosition__numerationFrom1: number;
+            addingToStart?: undefined;
+            addingToEnd?: undefined;
+            addingToPosition__numerationFrom0?: undefined;
+          }
+        ) &
+        (
+          {
+            mutably: true;
+            targetArray: Array<ArrayElement>;
+          } |
+          {
+            mutably: false;
+            targetArray: ReadonlyArray<ArrayElement>;
+          }
+        )
+      >
+): Array<ArrayElement>
+```
 
- <p>Obviously from the function name, adds elements to an array if they do not present otherwise remove them.</p>
-    <ul>
-      <li>
-        For all types of elements except numbers, bigints, strings and booleans the element finding predicate must be
-          specified.
-      </li>
-       <li>Mutable and immutable manipulations are available</li>
-    </ul>
+Obviously from the function name, adds elements to an array if they do not present otherwise remove them.
 
-   ```
-   /** @description [ 1st overload ] The array of primitive type elements */
-   <ArrayElement extends number | bigint | string | boolean>(
-   
-     compoundParameter:
-       
-         (
-           { targetElement: ArrayElement; } |
-           { targetElements: ReadonlyArray<ArrayElement>; }
-         ) &
-         
-         (
-           { addingToStart: true; } |
-           { addingToEnd: true; } |
-           { addingToPosition__numerationFrom0: number; } |
-           { addingToPosition__numerationFrom1: number; }
-         ) &
-         
-         (
-           {
-             mutably: true;
-             targetArray: Array<ArrayElement>;
-           } |
-           {
-             mutably: false;
-             targetArray: ReadonlyArray<ArrayElement>;
-           }
-         )
-       
-   ): Array<ArrayElement>
++ For all types of elements except numbers, bigints, strings and booleans the element finding predicate must be
+  specified.
++ Mutable and immutable manipulations are available
 
-    /** @description [ 1st overload ] The array of non-primitive type elements */
-   <ArrayElement extends Exclude<unknown, number | bigint | string | boolean>>(
-   
-     compoundParameter:
-    
-         (
-           {
-             targetElement: ArrayElement;
-             targetElementFinder: (arrayElement: ArrayElement) => boolean;
-           } |
-           {
-             targetElements: ReadonlyArray<ArrayElement>;
-             targetElementsFinder: (arrayElement: ArrayElement) => boolean;
-           }
-         ) &
-         
-         (
-           { addingToStart: true; } |
-           { addingToEnd: true; } |
-           { addingToPosition__numerationFrom0: number; } |
-           { addingToPosition__numerationFrom1: number; }
-         ) &
-         
-         (
-           {
-             mutably: true;
-             targetArray: Array<ArrayElement>;
-           } |
-           {
-             mutably: false;
-             targetArray: ReadonlyArray<ArrayElement>;
-           }
-         )
-    
-   ): Array<ArrayElement>;
-   ```
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/09-Other/addElementsToArrayIfTheyAreNotPresentOtherwiseRemove/addElementsToArrayIfTheyAreNotPresentOtherwiseRemove.english.html)
 
-  </dd>
 
-  <dt><a href="https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/09-Other/readonlyArrayToMutableOne/readonlyArrayToMutableOne.english.html"><code>readonlyArrayToMutableOne</code></a></dt>
-  <dd>
+##### readonlyArrayToMutableOne
 
- <ul>
-      <li>
-        From the viewpoint of TypeScript, allows to mutate the <code>ReadonlyArray</code> what basically not recommeded
-          but in some particular cases almost inevitably.
-      </li>
-      <li>From the viewpoint of JavaScript, does nothing.</li>
-    </ul>
+```
+<ArrayElement>(targetArray: ReadonlyArray<ArrayElement>): Array<ArrayElement>
+```
 
-   ```
-   <ArrayElement>(targetArray: ReadonlyArray<ArrayElement>): Array<ArrayElement>
-   ```
++ From the viewpoint of TypeScript, allows to mutate the `ReadonlyArray` what basically not recommended
+  but in some particular cases almost inevitably.
++ From the viewpoint of JavaScript, does nothing.
 
-  </dd>
-
-</dl>
+[📖 Main Article](https://ee.yamato-daiwa.com/CoreLibrary/Functionality/Arrays/09-Other/readonlyArrayToMutableOne/readonlyArrayToMutableOne.english.html)
 
 
 ### Data Mocking

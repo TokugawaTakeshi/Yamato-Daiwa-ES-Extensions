@@ -1,4 +1,4 @@
-export default function readonlyArrayToMutableOne<ArrayElement>(targetArray: ReadonlyArray<ArrayElement>): Array<ArrayElement> {
+export function readonlyArrayToMutableOne<ArrayElement>(targetArray: ReadonlyArray<ArrayElement>): Array<ArrayElement> {
 
   /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions --
   * From the viewpoint of JavaScript, it is nothing requires to change.
@@ -6,3 +6,6 @@ export default function readonlyArrayToMutableOne<ArrayElement>(targetArray: Rea
   return targetArray as Array<ArrayElement>;
 
 }
+
+
+export default readonlyArrayToMutableOne;

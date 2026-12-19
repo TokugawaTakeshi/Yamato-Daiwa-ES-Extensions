@@ -3,48 +3,52 @@ import Testing from "node:test";
 import Assert from "assert";
 
 
-Testing.suite(
-  getLastElementOfArray.name,
-  async (): Promise<void> => {
+Testing.
 
-    await Promise.all([
+    suite(
+      getLastElementOfArray.name,
+      async (): Promise<void> => {
 
-      Testing.test(
-        "Normal Scenario",
-        (): void => {
-          Assert.strictEqual(getLastElementOfArray([ "alpha", "bravo", "charlie" ]), "charlie");
-        }
-      ),
+        await Promise.all([
 
-      Testing.suite(
-        "Handling of Empty Array",
-        async (): Promise<void> => {
+          Testing.test(
+            "Normal Scenario",
+            (): void => {
+              Assert.strictEqual(getLastElementOfArray([ "alpha", "bravo", "charlie" ]), "charlie");
+            }
+          ),
 
-          await Promise.all([
+          Testing.suite(
+            "Handling of Empty Array",
+            async (): Promise<void> => {
 
-            Testing.test(
-              "Returning of Null",
-              (): void => {
-                Assert.strictEqual(getLastElementOfArray([]), null);
-              }
-            ),
+              await Promise.all([
 
-            Testing.test(
-              "Errored Scenario",
-              (): void => {
-                Assert.throws(
-                  (): void => { getLastElementOfArray([], { mustThrowErrorIfArrayIsEmpty: true }); },
-                  UnexpectedEventError
-                );
-              }
-            )
+                Testing.test(
+                  "Returning of Null",
+                  (): void => {
+                    Assert.strictEqual(getLastElementOfArray([]), null);
+                  }
+                ),
 
-          ]);
+                Testing.test(
+                  "Errored Scenario",
+                  (): void => {
+                    Assert.throws(
+                      (): void => { getLastElementOfArray([], { mustThrowErrorIfArrayIsEmpty: true }); },
+                      UnexpectedEventError
+                    );
+                  }
+                )
 
-        }
-      )
+              ]);
 
-    ]);
+            }
+          )
 
-  }
-).catch(Logger.logPromiseError);
+        ]);
+
+      }
+    ).
+
+    catch(Logger.logPromiseError);

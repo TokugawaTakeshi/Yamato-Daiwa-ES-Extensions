@@ -9,24 +9,23 @@ export abstract class ObjectTypeElementsArrayOrdererByMultipleFields {
       mutably,
       elementsComparers,
       finalElementsStableComparer
-    }: Readonly<
-
-      (
-        {
-          targetArray: ReadonlyArray<ObjectTypeElement>;
-          mutably: false;
-        } |
-        {
-          targetArray: Array<ObjectTypeElement>;
-          mutably: true;
-        }
-      ) &
-
-      {
-        elementsComparers: ReadonlyArray<ObjectTypeElementsArrayOrdererByMultipleFields.ElementsComparer<ObjectTypeElement>>;
-        finalElementsStableComparer: ObjectTypeElementsArrayOrdererByMultipleFields.ElementsStableComparer<ObjectTypeElement>;
-      }
-    >
+    }:
+        Readonly<
+          (
+            {
+              targetArray: ReadonlyArray<ObjectTypeElement>;
+              mutably: false;
+            } |
+            {
+              targetArray: Array<ObjectTypeElement>;
+              mutably: true;
+            }
+          ) &
+          {
+            elementsComparers: ReadonlyArray<ObjectTypeElementsArrayOrdererByMultipleFields.ElementsComparer<ObjectTypeElement>>;
+            finalElementsStableComparer: ObjectTypeElementsArrayOrdererByMultipleFields.ElementsStableComparer<ObjectTypeElement>;
+          }
+        >
   ): Array<ObjectTypeElement> {
 
     const arrayWorkpiece: Array<ObjectTypeElement> = mutably ? targetArray : [ ...targetArray ];
@@ -147,11 +146,12 @@ export namespace ObjectTypeElementsArrayOrdererByMultipleFields {
       (oneElement: ArrayElement, otherElement: ArrayElement) => ElementsComparer.Result;
 
   export namespace ElementsComparer {
-    export type Result = Readonly<
-      { firstElementIsStrictlyGreater: true; } |
-      { elementsAreEquals: true; } |
-      { firstElementIsStrictlySmaller: true; }
-    >;
+    export type Result =
+        Readonly<
+          { firstElementIsStrictlyGreater: true; } |
+          { elementsAreEquals: true; } |
+          { firstElementIsStrictlySmaller: true; }
+        >;
   }
 
   export type SimilarElementsGroup<ArrayElement> = { elements: Array<ArrayElement>; };

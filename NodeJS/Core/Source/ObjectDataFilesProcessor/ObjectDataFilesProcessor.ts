@@ -10,7 +10,7 @@ import DotEnv from "dotenv";
 import {
   RawObjectDataProcessor,
   Logger,
-  getLastExtensionOfFileName,
+  getLastExtensionOfFileNameByPath,
   InvalidParameterValueError,
   FileReadingFailedError,
   InvalidExternalDataError,
@@ -87,7 +87,7 @@ abstract class ObjectDataFilesProcessor {
       dataSchema = compoundParameter.schema;
     } else {
 
-      const fileNameLastExtensionWithoutLeadingDot: string | null = getLastExtensionOfFileName({
+      const fileNameLastExtensionWithoutLeadingDot: string | null = getLastExtensionOfFileNameByPath({
         targetPath: filePath, withLeadingDot: false
       });
 

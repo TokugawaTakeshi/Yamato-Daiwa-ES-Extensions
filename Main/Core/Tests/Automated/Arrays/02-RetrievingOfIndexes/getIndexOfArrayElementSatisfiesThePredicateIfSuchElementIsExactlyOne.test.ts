@@ -15,104 +15,108 @@ const sample: Array<Product> = [
 ];
 
 
-Testing.suite(
-  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne.name,
-  async (): Promise<void> => {
+Testing.
 
-    await Promise.all([
+    suite(
+      getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne.name,
+      async (): Promise<void> => {
 
-      Testing.suite(
-        "Normal Scenarios",
-        async (): Promise<void> => {
+        await Promise.all([
 
-          await Promise.all([
+          Testing.suite(
+            "Normal Scenarios",
+            async (): Promise<void> => {
 
-            Testing.test(
-              "Retrieving of Index of Existing Element",
-              (): void => {
-                Assert.strictEqual(
-                  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
-                    sample, (product: Product): boolean => product.ID === 2
-                  ),
-                  1
-                );
-              }
-            ),
+              await Promise.all([
 
-            Testing.test(
-              "Retrieving of Null for non-exiting Element",
-              (): void => {
-                Assert.strictEqual(
-                  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
-                    sample, (product: Product): boolean => product.ID === 3
-                  ),
-                  null
-                );
-              }
-            ),
-
-            Testing.test(
-              "Retrieving of Null for More than One Elements Satisfies the Predicate",
-              (): void => {
-                Assert.strictEqual(
-                  getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
-                    sample, (product: Product): boolean => product.price > 50
-                  ),
-                  null
-                );
-              }
-            )
-
-          ]);
-
-        }
-      ),
-
-      Testing.suite(
-        "Errored Scenarios",
-        async (): Promise<void> => {
-
-          await Promise.all([
-
-            Testing.test(
-              "Throwing of the Error for non-exiting Element",
-              (): void => {
-                Assert.throws(
+                Testing.test(
+                  "Retrieving of Index of Existing Element",
                   (): void => {
-                    getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
-                      sample,
-                      (product: Product): boolean => product.ID === 3,
-                      { mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true }
+                    Assert.strictEqual(
+                      getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+                        sample, (product: Product): boolean => product.ID === 2
+                      ),
+                      1
                     );
-                  },
-                  UnexpectedEventError
-                );
-              }
-            ),
+                  }
+                ),
 
-            Testing.test(
-              "Throwing of the Error for More than One Elements Satisfies the Predicate",
-              (): void => {
-                Assert.throws(
+                Testing.test(
+                  "Retrieving of Null for non-exiting Element",
                   (): void => {
-                    getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
-                      sample,
-                      (product: Product): boolean => product.price > 50,
-                      { mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true }
+                    Assert.strictEqual(
+                      getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+                        sample, (product: Product): boolean => product.ID === 3
+                      ),
+                      null
                     );
-                  },
-                  UnexpectedEventError
-                );
-              }
-            )
+                  }
+                ),
 
-          ]);
+                Testing.test(
+                  "Retrieving of Null for More than One Elements Satisfies the Predicate",
+                  (): void => {
+                    Assert.strictEqual(
+                      getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+                        sample, (product: Product): boolean => product.price > 50
+                      ),
+                      null
+                    );
+                  }
+                )
 
-        }
-      )
+              ]);
 
-    ]);
+            }
+          ),
 
-  }
+          Testing.suite(
+            "Errored Scenarios",
+            async (): Promise<void> => {
 
-).catch(Logger.logPromiseError);
+              await Promise.all([
+
+                Testing.test(
+                  "Throwing of the Error for non-exiting Element",
+                  (): void => {
+                    Assert.throws(
+                      (): void => {
+                        getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+                          sample,
+                          (product: Product): boolean => product.ID === 3,
+                          { mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true }
+                        );
+                      },
+                      UnexpectedEventError
+                    );
+                  }
+                ),
+
+                Testing.test(
+                  "Throwing of the Error for More than One Elements Satisfies the Predicate",
+                  (): void => {
+                    Assert.throws(
+                      (): void => {
+                        getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne(
+                          sample,
+                          (product: Product): boolean => product.price > 50,
+                          { mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: true }
+                        );
+                      },
+                      UnexpectedEventError
+                    );
+                  }
+                )
+
+              ]);
+
+            }
+          )
+
+        ]);
+
+      }
+
+    ).
+
+    catch(Logger.logPromiseError);

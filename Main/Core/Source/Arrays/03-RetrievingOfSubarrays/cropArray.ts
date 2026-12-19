@@ -5,7 +5,7 @@ import InvalidParameterValueError from "../../Errors/InvalidParameterValue/Inval
 import Logger from "../../Logging/Logger";
 
 
-export default function cropArray<ArrayElement>(
+export function cropArray<ArrayElement>(
   sourceDataAndOptions:
       Readonly<
         (
@@ -433,3 +433,6 @@ export default function cropArray<ArrayElement>(
   );
 
 }
+
+
+export default cropArray;

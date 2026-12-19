@@ -8,7 +8,7 @@ import getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne from
     "../02-RetrievingOfIndexes/getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne";
 
 
-export default function swapArrayElements<ArrayElement>(
+export function swapArrayElements<ArrayElement>(
   sourceDataAndOptions:
       Readonly<
         (
@@ -82,7 +82,8 @@ export default function swapArrayElements<ArrayElement>(
               mustThrowErrorIfElementNotFoundOrMatchesAreMultiple: boolean;
             }
           )>;
-        } & {
+        } &
+        {
           mustThrowErrorIfTargetArrayIsEmpty: boolean;
           mustThrowErrorIfSpecifiedBothElementsRefersToSamePosition: boolean;
         }
@@ -113,8 +114,9 @@ export default function swapArrayElements<ArrayElement>(
   }
 
 
-  const workpiece: Array<ArrayElement> = sourceDataAndOptions.mutably ?
-      sourceDataAndOptions.targetArray : [ ...sourceDataAndOptions.targetArray ];
+  const workpiece: Array<ArrayElement> =
+      sourceDataAndOptions.mutably ?
+          sourceDataAndOptions.targetArray : [ ...sourceDataAndOptions.targetArray ];
 
   let oneElementPosition__numerationFrom0: number;
 
@@ -288,3 +290,6 @@ export default function swapArrayElements<ArrayElement>(
   return workpiece;
 
 }
+
+
+export default swapArrayElements;

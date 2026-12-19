@@ -43,7 +43,7 @@ export namespace ReplacingOfArrayElementsByPredicates {
 }
 
 
-export default function replaceArrayElementsByPredicates<ArrayElement>(
+export function replaceArrayElementsByPredicates<ArrayElement>(
   {
     targetArray,
     mutably,

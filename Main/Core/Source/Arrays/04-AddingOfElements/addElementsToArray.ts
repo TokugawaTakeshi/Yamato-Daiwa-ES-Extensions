@@ -4,7 +4,7 @@ import Logger from "../../Logging/Logger";
 import InvalidParameterValueError from "../../Errors/InvalidParameterValue/InvalidParameterValueError";
 
 
-export default function addElementsToArray<ArrayElement>(
+export function addElementsToArray<ArrayElement>(
   sourceDataAndOptions:
       Readonly<
         { newElements: ReadonlyArray<ArrayElement>; } &
@@ -92,3 +92,6 @@ export default function addElementsToArray<ArrayElement>(
   return workpiece;
 
 }
+
+
+export default addElementsToArray;

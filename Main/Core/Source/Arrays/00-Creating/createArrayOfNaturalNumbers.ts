@@ -4,7 +4,7 @@ import Logger from "../../Logging/Logger";
 import InvalidParameterValueError from "../../Errors/InvalidParameterValue/InvalidParameterValueError";
 
 
-export default function createArrayOfNaturalNumbers(
+export function createArrayOfNaturalNumbers(
   {
 
     elementsCount,
@@ -73,3 +73,7 @@ export default function createArrayOfNaturalNumbers(
       );
 
 }
+
+
+export default createArrayOfNaturalNumbers;
+

@@ -510,25 +510,27 @@ export namespace AJAX_Service {
 
   export namespace RawObjectDataRetrieving {
 
-    export type CompoundParameter = Readonly<{
-      URI: string;
-      HTTP_Method: HTTP_Methods;
-      HTTP_Headers: HTTP_Headers;
-      mustIncludeCookiesAndAuthenticationHeadersToRequest: boolean;
-    }>;
+    export type CompoundParameter =
+        Readonly<{
+          URI: string;
+          HTTP_Method: HTTP_Methods;
+          HTTP_Headers: HTTP_Headers;
+          mustIncludeCookiesAndAuthenticationHeadersToRequest: boolean;
+        }>;
 
   }
 
   export namespace GeneralizedObjectDataSubmitting {
 
-    export type CompoundParameter = Readonly<{
-      URI: string;
-      HTTP_Method: HTTP_Methods;
-      HTTP_Headers: HTTP_Headers;
-      requestData: ReadonlyParsedJSON;
-      mustExpectResponseData: boolean;
-      mustIncludeCookiesAndAuthenticationHeadersToRequest: boolean;
-    }>;
+    export type CompoundParameter =
+        Readonly<{
+          URI: string;
+          HTTP_Method: HTTP_Methods;
+          HTTP_Headers: HTTP_Headers;
+          requestData: ReadonlyParsedJSON;
+          mustExpectResponseData: boolean;
+          mustIncludeCookiesAndAuthenticationHeadersToRequest: boolean;
+        }>;
 
   }
 
@@ -546,35 +548,37 @@ export namespace AJAX_Service {
           mustIncludeCookiesAndAuthenticationHeadersToRequest?: boolean;
         }>;
 
-    export type NormalizedCompoundParameter = Readonly<{
-      URI: string;
-      HTTP_Method: HTTP_Methods;
-      HTTP_Headers: HTTP_Headers;
-      requestData?: ReadonlyParsedJSON_Object;
-      mustIncludeCookiesAndAuthenticationHeadersToRequest: boolean;
-    }>;
+    export type NormalizedCompoundParameter =
+        Readonly<{
+          URI: string;
+          HTTP_Method: HTTP_Methods;
+          HTTP_Headers: HTTP_Headers;
+          requestData?: ReadonlyParsedJSON_Object;
+          mustIncludeCookiesAndAuthenticationHeadersToRequest: boolean;
+        }>;
 
   }
 
-  export type TextDataResponse = Readonly<
-    (
-      {
-        isSuccessful: true;
-        text: string;
-      } |
-      (
-        { isSuccessful: false; } &
+  export type TextDataResponse =
+      Readonly<
         (
-          { errorObjectPayload: PossiblyReadonlyParsedJSON; } |
-          { errorTextPayload: string; }
-        )
-      )
-    ) &
-    {
-      HTTP_Status: number;
-      HTTP_Headers: HTTP_Headers;
-    }
-  >;
+          {
+            isSuccessful: true;
+            text: string;
+          } |
+          (
+            { isSuccessful: false; } &
+            (
+              { errorObjectPayload: PossiblyReadonlyParsedJSON; } |
+              { errorTextPayload: string; }
+            )
+          )
+        ) &
+        {
+          HTTP_Status: number;
+          HTTP_Headers: HTTP_Headers;
+        }
+      >;
 
 }
 

@@ -16,54 +16,52 @@ export type { URI_QueryParametersSerializer } from "./AJAX/URI_QueryParametersSe
 /* [ Maintainability ] The categories logic arranging must match with the documentation. */
 
 /* ┅┅┅ Creating ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as createArrayOfNaturalNumbers } from "./Arrays/00-Creating/createArrayOfNaturalNumbers";
+export { createArrayOfNaturalNumbers } from "./Arrays/00-Creating/createArrayOfNaturalNumbers";
 
 /* ┅┅┅ Retrieving of Elements ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as getArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne } from
+export { getArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne } from
     "./Arrays/01-RetrievingOfElements/getArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne";
-export { default as getLastElementOfArray } from "./Arrays/01-RetrievingOfElements/getLastElementOfArray";
+export { getLastElementOfArray } from "./Arrays/01-RetrievingOfElements/getLastElementOfArray";
 
 /* ┅┅┅ Retrieving of Indexes ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as getIndexesOfSatisfiesThePredicateArrayElements } from
+export { getIndexesOfSatisfiesThePredicateArrayElements } from
     "./Arrays/02-RetrievingOfIndexes/getIndexesOfSatisfiesThePredicateArrayElements";
-export { default as getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne } from
+export { getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne } from
     "./Arrays/02-RetrievingOfIndexes/getIndexOfArrayElementSatisfiesThePredicateIfSuchElementIsExactlyOne";
 
 /* ┅┅┅ Retrieving of Subarrays ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as cropArray } from "./Arrays/03-RetrievingOfSubarrays/cropArray";
+export { cropArray } from "./Arrays/03-RetrievingOfSubarrays/cropArray";
 
 /* ┅┅┅ Adding of Elements ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as addElementsToArray } from "./Arrays/04-AddingOfElements/addElementsToArray";
+export { addElementsToArray } from "./Arrays/04-AddingOfElements/addElementsToArray";
 
 /* ┅┅┅ Replacing of Elements ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as replaceArrayElementsByIndexes } from "./Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes";
-export {
-  default as replaceArrayElementsByPredicates,
-  type ReplacingOfArrayElementsByPredicates
-} from "./Arrays/05-ReplacingOfElements/replaceArrayElementsByPredicates";
+export { replaceArrayElementsByIndexes } from "./Arrays/05-ReplacingOfElements/replaceArrayElementsByIndexes";
+export { replaceArrayElementsByPredicates, type ReplacingOfArrayElementsByPredicates } from
+    "./Arrays/05-ReplacingOfElements/replaceArrayElementsByPredicates";
 
 /* ┅┅┅ Permutations of Elements ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as moveArrayElementToOnePosition } from "./Arrays/06-PermutationsOfElements/moveArrayElementToOnePosition";
-export { default as swapArrayElements } from "./Arrays/06-PermutationsOfElements/swapArrayElements";
+export { moveArrayElementToOnePosition } from "./Arrays/06-PermutationsOfElements/moveArrayElementToOnePosition";
+export { swapArrayElements } from "./Arrays/06-PermutationsOfElements/swapArrayElements";
 export {
   ObjectTypeElementsArrayOrdererByMultipleFields,
   default as orderArrayOfObjectTypeElementsByMultipleFields
 } from "./Arrays/06-PermutationsOfElements/ObjectTypeElementsArrayOrdererByMultipleFields";
 
 /* ┅┅┅ Removing of Elements ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as removeAllElementsFromArray } from "./Arrays/07-RemovingOfElements/removeAllElementsFromArray";
-export { default as removeArrayElementsByIndexes, type RemovingOfArrayElementsByIndexes } from
+export { removeAllElementsFromArray } from "./Arrays/07-RemovingOfElements/removeAllElementsFromArray";
+export { removeArrayElementsByIndexes, type RemovingOfArrayElementsByIndexes } from
     "./Arrays/07-RemovingOfElements/removeArrayElementsByIndexes";
-export { default as removeArrayElementsByPredicates, type RemovingOfArrayElementsByPredicates } from
+export { removeArrayElementsByPredicates, type RemovingOfArrayElementsByPredicates } from
     "./Arrays/07-RemovingOfElements/removeArrayElementsByPredicates";
 
 /* ┅┅┅ Restructuring ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as twoDimensionalizeArray } from "./Arrays/08-Restructuring/twoDimensionalizeArray";
+export { twoDimensionalizeArray } from "./Arrays/08-Restructuring/twoDimensionalizeArray";
 
 /* ┅┅┅ Other ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
-export { default as addElementsToArrayIfTheyAreNotPresentOtherwiseRemove } from
+export { addElementsToArrayIfTheyAreNotPresentOtherwiseRemove } from
     "./Arrays/09-Other/addElementsToArrayIfTheyAreNotPresentOtherwiseRemove";
-export { default as readonlyArrayToMutableOne } from "./Arrays/09-Other/readonlyArrayToMutableOne";
+export { readonlyArrayToMutableOne } from "./Arrays/09-Other/readonlyArrayToMutableOne";
 
 
 /* ━━━ Constants and Enumerations ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -407,15 +405,18 @@ export {
 
 /* ┅┅┅ URI ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 /* ╍╍╍ Files and Directories ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+/* ─── Directories ────────────────────────────────────────────────────────────────────────────────────────────────── */
+export { getDirectoryByFilePath } from "./Strings/URI/FilesAndDirectories/Directories/getDirectoryByFilePath";
+
 /* ─── File Name Extensions ───────────────────────────────────────────────────────────────────────────────────────── */
 export { default as addPenultimateFileNameExtension } from
     "./Strings/URI/FilesAndDirectories/FileNameExtensions/addPenultimateFileNameExtension";
 export { default as appendLastFileNameExtension } from
     "./Strings/URI/FilesAndDirectories/FileNameExtensions/appendLastFileNameExtension";
-export { default as getAllExtensionsOfFileName } from
-    "./Strings/URI/FilesAndDirectories/FileNameExtensions/getAllExtensionsOfFileName";
-export { default as getLastExtensionOfFileName } from
-    "./Strings/URI/FilesAndDirectories/FileNameExtensions/getLastExtensionOfFileName";
+export { default as getAllExtensionsOfFileNameByPath } from
+      "./Strings/URI/FilesAndDirectories/FileNameExtensions/getAllExtensionsOfFileNameByPath";
+export { default as getLastExtensionOfFileNameByPath } from
+      "./Strings/URI/FilesAndDirectories/FileNameExtensions/getLastExtensionOfFileNameByPath";
 export { default as removeAllFileNameExtensions } from
     "./Strings/URI/FilesAndDirectories/FileNameExtensions/removeAllFileNameExtensions";
 export { default as removeLastFileNameExtensionFromPath } from
@@ -428,6 +429,7 @@ export { default as extractFileNameWithoutAnyExtensions } from
     "./Strings/URI/FilesAndDirectories/Stem/extractFileNameWithoutAnyExtensions";
 
 /* ─── Other ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+export { explodeFileOrDirectoryPathToSegments } from "./Strings/URI/FilesAndDirectories/explodeFileOrDirectoryPathToSegments";
 export { default as extractFileNameWithAllExtensionsFromPath } from
     "./Strings/URI/FilesAndDirectories/extractFileNameWithAllExtensionsFromPath";
 export { default as extractFileNameWithoutLastExtension } from

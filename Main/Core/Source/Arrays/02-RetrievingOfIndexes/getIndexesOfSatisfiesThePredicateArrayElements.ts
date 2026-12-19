@@ -1,4 +1,4 @@
-export default function getIndexesOfSatisfiesThePredicateArrayElements<ArrayElement>(
+export function getIndexesOfSatisfiesThePredicateArrayElements<ArrayElement>(
   targetArray: ReadonlyArray<ArrayElement>, predicate: (arrayElement: ArrayElement) => boolean
 ): Array<number> {
   return targetArray.flatMap(
@@ -6,3 +6,6 @@ export default function getIndexesOfSatisfiesThePredicateArrayElements<ArrayElem
         (predicate(arrayElement) ? index : [])
   );
 }
+
+
+export default getIndexesOfSatisfiesThePredicateArrayElements;

@@ -6,34 +6,37 @@ import InvalidParameterValueError from "../../Errors/InvalidParameterValue/Inval
 
 export namespace RemovingOfArrayElementsByIndexes {
 
-  export type Result<ArrayElement> = Readonly<{
-    updatedArray: Array<ArrayElement>;
-    removedElements: Array<ArrayElement>;
-  }>;
+  export type Result<ArrayElement> =
+      Readonly<{
+        updatedArray: Array<ArrayElement>;
+        removedElements: Array<ArrayElement>;
+      }>;
 
 }
 
-export default function removeArrayElementsByIndexes<ArrayElement>(
+export function removeArrayElementsByIndexes<ArrayElement>(
   {
     targetArray,
     mutably,
     ...sourceData
-  }: Readonly<
-    (
-      {
-        mutably: true;
-        targetArray: Array<ArrayElement>;
-      } |
-      {
-        mutably: false;
-        targetArray: ReadonlyArray<ArrayElement>;
-      }
-    ) &
-    { indexes: number | ReadonlyArray<number>; }
-  >
+  }:
+      Readonly<
+        (
+          {
+            mutably: true;
+            targetArray: Array<ArrayElement>;
+          } |
+          {
+            mutably: false;
+            targetArray: ReadonlyArray<ArrayElement>;
+          }
+        ) &
+        { indexes: number | ReadonlyArray<number>; }
+      >
 ): RemovingOfArrayElementsByIndexes.Result<ArrayElement> {
 
   const initialElementsCount: number = targetArray.length;
+
   const indexesOfArrayElementsWhichWillBeRemoved__fromLast__actualForArrayInInitialStateOnly: ReadonlyArray<number> =
       typeof sourceData.indexes === "number" ?
           [ sourceData.indexes ] :
@@ -47,7 +50,7 @@ export default function removeArrayElementsByIndexes<ArrayElement>(
 
   for (
     const indexOfArrayElementWhichWillBeRemoved__actualForArrayInInitialStateOnly of
-    indexesOfArrayElementsWhichWillBeRemoved__fromLast__actualForArrayInInitialStateOnly
+        indexesOfArrayElementsWhichWillBeRemoved__fromLast__actualForArrayInInitialStateOnly
   ) {
 
     if (!isNaturalNumberOrZero(indexOfArrayElementWhichWillBeRemoved__actualForArrayInInitialStateOnly)) {
@@ -78,7 +81,8 @@ export default function removeArrayElementsByIndexes<ArrayElement>(
         description: InvalidParameterValueError.localization.generateDescription({
           parameterNumber: 1,
           parameterName: "sourceData.indexes",
-          messageSpecificPart: `The index ${ indexOfArrayElementWhichWillBeRemoved__actualForArrayInInitialStateOnly } ` +
+          messageSpecificPart:
+              `The index ${ indexOfArrayElementWhichWillBeRemoved__actualForArrayInInitialStateOnly } ` +
               "is greater than index of last element of target array therefore will be ignored."
         }),
         occurrenceLocation: "removeArrayElementsByIndexes(sourceData)"
@@ -113,3 +117,6 @@ export default function removeArrayElementsByIndexes<ArrayElement>(
   };
 
 }
+
+
+export default removeArrayElementsByIndexes;

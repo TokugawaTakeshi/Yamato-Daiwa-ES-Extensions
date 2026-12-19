@@ -466,13 +466,13 @@ Testing.
 
                   /* ┄┄┄ β subsubgroup ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ */
                   {
-                    ID: 4,
+                    ID: 3,
                     latinCharacter: "A",
                     arabicNumber: 1,
                     greeceCharacter: "β"
                   },
                   {
-                    ID: 5,
+                    ID: 4,
                     latinCharacter: "A",
                     arabicNumber: 1,
                     greeceCharacter: "β"
@@ -480,13 +480,13 @@ Testing.
 
                   /* ┄┄┄ γ subsubgroup ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ */
                   {
-                    ID: 6,
+                    ID: 5,
                     latinCharacter: "A",
                     arabicNumber: 1,
                     greeceCharacter: "γ"
                   },
                   {
-                    ID: 7,
+                    ID: 6,
                     latinCharacter: "A",
                     arabicNumber: 1,
                     greeceCharacter: "γ"
@@ -494,12 +494,12 @@ Testing.
 
                   /* ┄┄┄ Subsubgroup without Greek Letter ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ */
                   {
-                    ID: 8,
+                    ID: 7,
                     latinCharacter: "A",
                     arabicNumber: 1
                   },
                   {
-                    ID: 9,
+                    ID: 8,
                     latinCharacter: "A",
                     arabicNumber: 1
                   },
@@ -508,13 +508,13 @@ Testing.
                   /* ─── 2nd subgroup ─────────────────────────────────────────────────────────────────────────────── */
                   /* ┄┄┄ α subsubgroup ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ */
                   {
-                    ID: 10,
+                    ID: 9,
                     latinCharacter: "A",
                     arabicNumber: 2,
                     greeceCharacter: "α"
                   },
                   {
-                    ID: 11,
+                    ID: 10,
                     latinCharacter: "A",
                     arabicNumber: 2,
                     greeceCharacter: "α"
@@ -522,13 +522,13 @@ Testing.
 
                   /* ┄┄┄ β subsubgroup ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ */
                   {
-                    ID: 12,
+                    ID: 11,
                     latinCharacter: "A",
                     arabicNumber: 2,
                     greeceCharacter: "β"
                   },
                   {
-                    ID: 13,
+                    ID: 12,
                     latinCharacter: "A",
                     arabicNumber: 2,
                     greeceCharacter: "β"
@@ -536,13 +536,13 @@ Testing.
 
                   /* ┄┄┄ γ subsubgroup ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ */
                   {
-                    ID: 14,
+                    ID: 13,
                     latinCharacter: "A",
                     arabicNumber: 2,
                     greeceCharacter: "γ"
                   },
                   {
-                    ID: 15,
+                    ID: 14,
                     latinCharacter: "A",
                     arabicNumber: 2,
                     greeceCharacter: "γ"
@@ -550,12 +550,12 @@ Testing.
 
                   /* ┄┄┄ Subsubgroup without Greek Letter ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄ */
                   {
-                    ID: 16,
+                    ID: 15,
                     latinCharacter: "A",
                     arabicNumber: 2
                   },
                   {
-                    ID: 17,
+                    ID: 16,
                     latinCharacter: "A",
                     arabicNumber: 2
                   }
@@ -568,37 +568,13 @@ Testing.
               function getConstantSample(): Array<Sample> {
                 return [
                   {
-                    ID: 1,
+                    ID: 12,
                     latinCharacter: "A",
-                    arabicNumber: 1,
-                    greeceCharacter: "α"
-                  },
-                  {
-                    ID: 2,
-                    latinCharacter: "A",
-                    arabicNumber: 1,
-                    greeceCharacter: "α"
-                  },
-                  {
-                    ID: 4,
-                    latinCharacter: "A",
-                    arabicNumber: 1,
-                    greeceCharacter: "β"
-                  },
-                  {
-                    ID: 5,
-                    latinCharacter: "A",
-                    arabicNumber: 1,
+                    arabicNumber: 2,
                     greeceCharacter: "β"
                   },
                   {
                     ID: 6,
-                    latinCharacter: "A",
-                    arabicNumber: 1,
-                    greeceCharacter: "γ"
-                  },
-                  {
-                    ID: 7,
                     latinCharacter: "A",
                     arabicNumber: 1,
                     greeceCharacter: "γ"
@@ -609,42 +585,7 @@ Testing.
                     arabicNumber: 1
                   },
                   {
-                    ID: 9,
-                    latinCharacter: "A",
-                    arabicNumber: 1
-                  },
-                  {
-                    ID: 10,
-                    latinCharacter: "A",
-                    arabicNumber: 2,
-                    greeceCharacter: "α"
-                  },
-                  {
-                    ID: 11,
-                    latinCharacter: "A",
-                    arabicNumber: 2,
-                    greeceCharacter: "α"
-                  },
-                  {
-                    ID: 12,
-                    latinCharacter: "A",
-                    arabicNumber: 2,
-                    greeceCharacter: "β"
-                  },
-                  {
                     ID: 13,
-                    latinCharacter: "A",
-                    arabicNumber: 2,
-                    greeceCharacter: "β"
-                  },
-                  {
-                    ID: 14,
-                    latinCharacter: "A",
-                    arabicNumber: 2,
-                    greeceCharacter: "γ"
-                  },
-                  {
-                    ID: 15,
                     latinCharacter: "A",
                     arabicNumber: 2,
                     greeceCharacter: "γ"
@@ -655,9 +596,68 @@ Testing.
                     arabicNumber: 2
                   },
                   {
-                    ID: 17,
+                    ID: 3,
+                    latinCharacter: "A",
+                    arabicNumber: 1,
+                    greeceCharacter: "β"
+                  },
+                  {
+                    ID: 7,
+                    latinCharacter: "A",
+                    arabicNumber: 1
+                  },
+                  {
+                    ID: 11,
+                    latinCharacter: "A",
+                    arabicNumber: 2,
+                    greeceCharacter: "β"
+                  },
+                  {
+                    ID: 15,
                     latinCharacter: "A",
                     arabicNumber: 2
+                  },
+                  {
+                    ID: 1,
+                    latinCharacter: "A",
+                    arabicNumber: 1,
+                    greeceCharacter: "α"
+                  },
+                  {
+                    ID: 9,
+                    latinCharacter: "A",
+                    arabicNumber: 2,
+                    greeceCharacter: "α"
+                  },
+                  {
+                    ID: 14,
+                    latinCharacter: "A",
+                    arabicNumber: 2,
+                    greeceCharacter: "γ"
+                  },
+                  {
+                    ID: 4,
+                    latinCharacter: "A",
+                    arabicNumber: 1,
+                    greeceCharacter: "β"
+                  },
+                  {
+                    ID: 2,
+                    latinCharacter: "A",
+                    arabicNumber: 1,
+                    greeceCharacter: "α"
+                  },
+                  {
+                    ID: 10,
+                    latinCharacter: "A",
+                    arabicNumber: 2,
+                    greeceCharacter: "α"
+                  },
+                  {
+                    ID: 5,
+                    latinCharacter: "A",
+                    arabicNumber: 1,
+                    greeceCharacter: "γ"
                   }
                 ];
               }
